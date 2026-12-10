@@ -1,74 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation — FearFlow</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="description" content="Installation, unit testing, full 628-run campaign reproduction, and repository layout for FearFlow v2.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="index.html">FearFlow <span>v2.0</span></a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="background.html">Background</a>
-        <a href="model.html">Model</a>
-        <a href="methods.html">Methods</a>
-        <a href="results.html">Results</a>
-        <a href="validation.html">Validation</a>
-        <a href="literature.html">Literature</a>
-        <a class="active" href="docs.html">Docs</a>
-        <a href="about.html">About</a>
-      </nav>
-    </div>
-  </header>
+<a class="rj-skip" href="#main">Skip to content</a>
 
-  <main class="container">
-    <h1>Documentation &amp; Reproduction Guide</h1>
-    <p class="lead">Everything required to install dependencies, verify the test suite, reproduce all datasets from scratch, and customize parameters.</p>
+<nav class="rj-nav" aria-label="Site">
+  <div class="rj-container">
+    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="rj-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="model.html">Model</a></li>
+      <li><a href="methods.html">Methods</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="validation.html">Validation</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="docs.html" aria-current="page">Docs</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <h2>1. Installation</h2>
-    <pre><code>git clone https://github.com/tshrayansh/FearFlow.git
+<div class="rj-container rj-page has-toc">
+  <aside class="rj-toc-wrap">
+    <nav class="rj-toc" aria-label="On this page">
+      <p class="rj-toc-title">on this page</p>
+      <ol>
+        <li><a href="#install">Installation</a></li>
+        <li><a href="#reproduce">Reproducing tests &amp; campaign</a></li>
+        <li><a href="#layout">Repository layout</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="rj-main" id="main">
+    <header class="rj-header">
+      <p class="rj-kind">documentation · installation &amp; reproduction</p>
+      <h1>Documentation &amp; Reproduction Guide</h1>
+      <p class="rj-lede">Step-by-step instructions to install FearFlow v2, run the 9-test verification suite, and regenerate every CSV and publication figure.</p>
+    </header>
+
+    <section class="rj-section" id="install">
+      <h2>Installation</h2>
+      <p class="rj-code-title">shell</p>
+<pre class="rj-code"><code>git clone https://github.com/tshrayansh/FearFlow.git
 cd FearFlow
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt</code></pre>
-    <p>Dependencies: <code>numpy&gt;=1.22.0</code>, <code>scipy&gt;=1.8.0</code>, <code>pandas&gt;=1.4.0</code>, <code>matplotlib&gt;=3.5.0</code>, <code>pytest&gt;=7.0.0</code>.</p>
+    </section>
 
-    <h2>2. Verification Tests</h2>
-    <pre><code>pytest -v</code></pre>
-    <p>Executes 9 deterministic unit and integration checks covering 2D occlusion geometry, zero-vector heading safety, &radic;&Delta;<i>t</i> noise scaling, observable-kinematic contagion (zero telepathy), social buffering, condition factories, CRN pairing, and dynamic statistical formatting.</p>
+    <section class="rj-section" id="reproduce">
+      <h2>Running tests &amp; full campaign</h2>
+      <p class="rj-code-title">shell</p>
+<pre class="rj-code"><code># 1. Run 9 automated unit &amp; scientific sanity tests
+pytest -v
 
-    <h2>3. Running Simulations &amp; Regenerating Figures</h2>
-    <pre><code># Fast regeneration of figures and hypothesis tests from cached results/:
-python3 run.py
+# 2. Reproduce all 628 simulation runs, CSV summaries, stats, and 5 SVG/PNG figures
+python3 -m zebrafish_alarm_abm.run_experiments</code></pre>
+    </section>
 
-# Full parallel recomputation of core experiments (120 runs), sensitivity grid (400 runs),
-# and validation suite (108 runs), plus SVG + 300 DPI PNG figures:
-python3 run.py --rerun --workers 4</code></pre>
-
-    <h2>4. Package Structure</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Module</th><th>Responsibility</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>zebrafish_alarm_abm/config.py</code></td><td><code>SimulationConfig</code> dataclass, motor/origin constants, <code>get_condition_config()</code></td></tr>
-          <tr><td><code>zebrafish_alarm_abm/kinematics.py</code></td><td>Pairwise geometry, 2D angular occlusion, smooth Couzin forces, &radic;&Delta;<i>t</i> steering</td></tr>
-          <tr><td><code>zebrafish_alarm_abm/contagion.py</code></td><td>Gaussian chemical drive, observable distress, fractional contagion, buffering, habituation</td></tr>
-          <tr><td><code>zebrafish_alarm_abm/metrics.py</code></td><td>Frame metrics, replicate summaries, wave propagation lag/correlation, bootstrap CIs</td></tr>
-          <tr><td><code>zebrafish_alarm_abm/simulator.py</code></td><td>Single-replicate simulation loop with CRN pairing and cue anchoring</td></tr>
-          <tr><td><code>zebrafish_alarm_abm/run_experiments.py</code></td><td>Parallel batch runner, validation suite, Wilcoxon/Cliff's &delta; tests, SVG/PNG figures</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="rj-section" id="layout">
+      <h2>Repository layout</h2>
+      <p class="rj-code-title">directory tree</p>
+<pre class="rj-code"><code>zebrafish_alarm_abm/
+  config.py           # SimulationConfig dataclass &amp; empirical constants
+  perception.py       # 2D FOV, Strandburg-Peshkin occlusion, Couzin steering
+  contagion.py        # Gaussian plume, observable-kinematic contagion, arousal ODE
+  metrics.py          # NND, polarisation, onset decomposition, bootstrap &amp; Wilcoxon stats
+  simulator.py        # Euler-Maruyama loop &amp; replicate runners
+  plotting.py         # Publication-grade 5-figure SVG/PNG generator
+  run_experiments.py  # End-to-end 628-run campaign entry point
+tests/
+  test_model.py       # 9 tests: determinism, occlusion, decoupling, Dt convergence
+results/              # Generated CSV summaries, JSON stats, and Markdown report
+figures/              # Exported SVG &amp; 300-DPI PNG figures (fig1–fig5)
+docs/                 # Static GitHub Pages site</code></pre>
+    </section>
   </main>
+</div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>FearFlow — Computational Collective Behaviour Research Resource</span>
-      <span>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
-    </div>
-  </footer>
+<footer class="rj-footer">
+  <div class="rj-container">
+    <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
+    <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
+  </div>
+</footer>
 </body>
 </html>

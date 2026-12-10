@@ -1,0 +1,7 @@
+/* Minimal project-local helper for KaTeX display equations within the prose column */
+.rj-eq {
+  margin: var(--space-6) 0;
+  padding: var(--space-2) 0;
+  overflow-x: auto;
+  text-align: center;
+}

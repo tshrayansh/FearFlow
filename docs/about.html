@@ -1,60 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Shrayansh Tiwari">
   <title>About &amp; Citation — FearFlow</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="description" content="Project scope, independent authorship, MIT licensing, and BibTeX citation metadata for FearFlow v2.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="index.html">FearFlow <span>v2.0</span></a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="background.html">Background</a>
-        <a href="model.html">Model</a>
-        <a href="methods.html">Methods</a>
-        <a href="results.html">Results</a>
-        <a href="validation.html">Validation</a>
-        <a href="literature.html">Literature</a>
-        <a href="docs.html">Docs</a>
-        <a class="active" href="about.html">About</a>
-      </nav>
-    </div>
-  </header>
+<a class="rj-skip" href="#main">Skip to content</a>
 
-  <main class="container">
-    <h1>About &amp; Citation</h1>
-    <p class="lead">Project background, open-source licensing, and citation instructions for FearFlow v2.</p>
-
-    <h2>1. Project Scope</h2>
-    <p>FearFlow is an open computational biology research resource investigating how direct chemical alarm sensing, observable-kinematic visual contagion, line-of-sight occlusion, and social buffering shape collective defensive behaviour in shoaling zebrafish (<em>Danio rerio</em>).</p>
-
-    <h2>2. Contributors &amp; Repository</h2>
-    <ul>
-      <li><strong>Author:</strong> Shrayansh (<code>@tshrayansh</code>)</li>
-      <li><strong>Source Repository:</strong> <a href="https://github.com/tshrayansh/FearFlow">https://github.com/tshrayansh/FearFlow</a></li>
-      <li><strong>License:</strong> MIT License (see <code>LICENSE</code> in the repository root)</li>
+<nav class="rj-nav" aria-label="Site">
+  <div class="rj-container">
+    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="rj-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="model.html">Model</a></li>
+      <li><a href="methods.html">Methods</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="validation.html">Validation</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
     </ul>
+  </div>
+</nav>
 
-    <h2>3. How to Cite</h2>
-    <p>Machine-readable citation metadata is provided in <code>CITATION.cff</code> at the repository root.</p>
-    <pre><code>@software{fearflow_2026,
-  author  = {Shrayansh},
+<div class="rj-container rj-page has-toc">
+  <aside class="rj-toc-wrap">
+    <nav class="rj-toc" aria-label="On this page">
+      <p class="rj-toc-title">on this page</p>
+      <ol>
+        <li><a href="#scope">Project scope</a></li>
+        <li><a href="#author">Author &amp; repository</a></li>
+        <li><a href="#cite">How to cite</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="rj-main" id="main">
+    <header class="rj-header">
+      <p class="rj-kind">about · authorship &amp; citation</p>
+      <h1>About &amp; Citation</h1>
+      <p class="rj-lede">Project background, open-source licensing, and citation instructions for FearFlow v2.</p>
+    </header>
+
+    <section class="rj-section" id="scope">
+      <h2>Project scope</h2>
+      <p>FearFlow is an open computational biology research resource investigating how direct chemical alarm sensing, observable-kinematic visual contagion, line-of-sight occlusion, and social buffering shape collective defensive behaviour in shoaling zebrafish (<em>Danio rerio</em>).</p>
+    </section>
+
+    <section class="rj-section" id="author">
+      <h2>Author &amp; repository</h2>
+      <p>FearFlow is an independent research project developed by <strong>Shrayansh Tiwari</strong> and is not affiliated with any laboratory or institution.</p>
+      <ul>
+        <li><strong>Author:</strong> Shrayansh Tiwari (<code>@tshrayansh</code>)</li>
+        <li><strong>Source repository:</strong> <a href="https://github.com/tshrayansh/FearFlow">https://github.com/tshrayansh/FearFlow</a></li>
+        <li><strong>Copyright &amp; licence:</strong> Copyright &copy; 2026 Shrayansh Tiwari. Released under the MIT License (see <code>LICENSE</code> in the repository root).</li>
+      </ul>
+    </section>
+
+    <section class="rj-section" id="cite">
+      <h2>How to cite</h2>
+      <p>Machine-readable citation metadata is provided in <code>CITATION.cff</code> at the repository root.</p>
+      <p class="rj-code-title">bibtex</p>
+<pre class="rj-code"><code>@software{fearflow_2026,
+  author  = {Tiwari, Shrayansh},
   title   = {FearFlow: Multilevel Agent-Based Model of Socially Transmitted Alarm and Collective Behaviour in Zebrafish (Danio rerio)},
   version = {2.0.0},
   year    = {2026},
   url     = {https://github.com/tshrayansh/FearFlow},
   license = {MIT}
 }</code></pre>
+    </section>
   </main>
+</div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>FearFlow — Computational Collective Behaviour Research Resource</span>
-      <span>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
-    </div>
-  </footer>
+<footer class="rj-footer">
+  <div class="rj-container">
+    <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
+    <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
+  </div>
+</footer>
 </body>
 </html>

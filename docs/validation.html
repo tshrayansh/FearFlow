@@ -1,76 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Validation &amp; Limitations — FearFlow</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="description" content="Numerical convergence, 2D occlusion ablation, false-alarm damping, spatio-temporal propagation evidence, and explicit model limitations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/math.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="index.html">FearFlow <span>v2.0</span></a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="background.html">Background</a>
-        <a href="model.html">Model</a>
-        <a href="methods.html">Methods</a>
-        <a href="results.html">Results</a>
-        <a class="active" href="validation.html">Validation</a>
-        <a href="literature.html">Literature</a>
-        <a href="docs.html">Docs</a>
-        <a href="about.html">About</a>
-      </nav>
-    </div>
-  </header>
+<a class="rj-skip" href="#main">Skip to content</a>
 
-  <main class="container">
-    <h1>Validation, Controls &amp; Scientific Limitations</h1>
-    <p class="lead">Quantitative verification of numerical convergence, sensory network ablations, false-alarm damping, and explicit model boundaries.</p>
-
-    <figure>
-      <img src="assets/figures/fig2_validation_controls.svg" alt="Baseline stability, time-step convergence, false-alarm damping, and occlusion ablation">
-      <figcaption><strong>Figure 2 | Numerical convergence, baseline stationarity, false-alarm damping, and 2D occlusion ablation (simulation output, $n = 12$ paired seeds per validation group; $n = 30$ in Panel A).</strong> (A) Undisturbed baseline (<code>C1</code>, $t \in [15, 90]\text{ s}$) ensemble mean and 95% bootstrap CIs for Mean NND [BL] (solid blue, left axis) and Group Polarisation $\Phi$ (dashed teal, right axis), identified in the inset legend; both remain stationary without wall collisions. (B) Time-step convergence across $\Delta t \in \{0.10, 0.05, 0.025\}\text{ s}$ (Friedman $\chi^2_F(2) = 8.52, p = 0.0141$): $\Delta t = 0.10\text{ s}$ differs from $0.05\text{ s}$ (paired Wilcoxon $W = 10.5, p = 0.0215$), whereas $0.05\text{ s}$ vs. $0.025\text{ s}$ is converged ($W = 26.5, p = 0.949$). (C) False-alarm damping ($\lambda_{\mathrm{spont}} = 0.002\text{ s}^{-1}$, zero variance $C_{\mathrm{soc}} = 0.000$ across all 12 seeds, descriptive only) and 2D occlusion ablation (<code>Occlusion ON</code> $0.473 \pm 0.185$ vs. <code>OFF</code> $0.610 \pm 0.132$; paired Wilcoxon $W = 7.5, p = 0.0098$, $\delta = +0.55$).</figcaption>
-    </figure>
-
-    <h2>1. Validation Suite Summary ($n = 12$ per Group)</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Validation Check</th><th>Peak Alarm ($P_{A,\max}$)</th><th>Direct Chem ($C_{\mathrm{chem}}$)</th><th>Social ($C_{\mathrm{soc}}$)</th><th>Acute NND [BL]</th><th>Interpretation</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>dt = 0.10 s</code></td><td>$0.585 \pm 0.206$</td><td>$0.305 \pm 0.100$</td><td>$0.292 \pm 0.127$</td><td>$1.537 \pm 0.107$</td><td>Coarse step under-resolves fast turns.</td></tr>
-          <tr><td><code>dt = 0.05 s</code> (Default)</td><td>$0.760 \pm 0.234$</td><td>$0.313 \pm 0.037$</td><td>$0.473 \pm 0.185$</td><td>$1.466 \pm 0.158$</td><td>Converged against $\Delta t = 0.025\text{ s}$.</td></tr>
-          <tr><td><code>dt = 0.025 s</code></td><td>$0.777 \pm 0.220$</td><td>$0.312 \pm 0.028$</td><td>$0.477 \pm 0.196$</td><td>$1.465 \pm 0.185$</td><td>Confirms $\sqrt{\Delta t}$ numerical stability.</td></tr>
-          <tr><td><code>Occlusion ON (C3)</code></td><td>$0.760 \pm 0.234$</td><td>$0.313 \pm 0.037$</td><td>$0.473 \pm 0.185$</td><td>$1.466 \pm 0.158$</td><td>2D line-of-sight restricts cascade reach.</td></tr>
-          <tr><td><code>Occlusion OFF</code></td><td>$0.893 \pm 0.134$</td><td>$0.305 \pm 0.030$</td><td>$0.610 \pm 0.132$</td><td>$1.396 \pm 0.120$</td><td>Unoccluded vision overestimates spread.</td></tr>
-          <tr><td><code>Spont_Subcrit</code> ($\lambda_{\mathrm{spont}}=0.002$)</td><td>$0.043 \pm 0.012$</td><td>$0.000 \pm 0.000$</td><td>$0.000 \pm 0.000$</td><td>$1.780 \pm 0.016$</td><td>Zero false-alarm cascades (Poel et al., 2022).</td></tr>
-          <tr><td><code>N = 25</code> / <code>50</code> / <code>100</code></td><td>$0.950$ / $0.760$ / $0.316$</td><td>$0.353$ / $0.313$ / $0.192$</td><td>$0.603$ / $0.473$ / $0.175$</td><td>$1.33$ / $1.47$ / $1.65$</td><td>Fixed-width cue excites smaller fraction in large shoals.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2>2. Spatio-Temporal Propagation Evidence</h2>
-    <p>In <code>C3</code>, socially acquired alarm transitions lag direct olfactory transitions by $5.56 \pm 0.93\text{ s}$ and exhibit positive Pearson correlation ($r = 0.47 \pm 0.26$) between onset time and distance from the chemical seed centroid at $t_{\mathrm{warmup}}$, confirming outward sequential wave propagation rather than simultaneous common-stimulus response.</p>
-
-    <h2>3. Known Limitations &amp; Testable Wet-Lab Predictions</h2>
-    <ul>
-      <li><strong>What this simulation cannot establish:</strong> Exact empirical parameter values in live fish require trajectory fitting to multi-fish tracking data; FearFlow establishes qualitative mechanisms and comparative regime predictions rather than empirical point estimates.</li>
-      <li><strong>Dimensional &amp; Gait Idealization:</strong> Uses 2D open space and continuous speed rather than 3D vertical geotaxis and burst-and-coast bouts (Calovi et al., 2018).</li>
-      <li><strong>Testable Prediction 1:</strong> Blocking oxytocinergic visual distress recognition (<code>oxtr</code> knockouts; Akinrinade et al., 2023) in free-swimming shoals exposed to a localized *Schreckstoff* puff will abolish secondary cascade amplification (<code>C3 &rarr; C2</code>) while preserving primary plume responders.</li>
-      <li><strong>Testable Prediction 2:</strong> Higher baseline shoal density will amplify visual cascade extent under identical localized cue volume via shorter nearest-neighbour coupling (Sosna et al., 2019), whereas calm bystanders will accelerate recovery via social buffering (Faustino et al., 2017).</li>
+<nav class="rj-nav" aria-label="Site">
+  <div class="rj-container">
+    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="rj-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="background.html">Background</a></li>
+      <li><a href="model.html">Model</a></li>
+      <li><a href="methods.html">Methods</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="validation.html" aria-current="page">Validation</a></li>
+      <li><a href="literature.html">Literature</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
     </ul>
-  </main>
+  </div>
+</nav>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>FearFlow — Computational Collective Behaviour Research Resource</span>
-      <span>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
-    </div>
-  </footer>
+<div class="rj-container rj-page has-toc">
+  <aside class="rj-toc-wrap">
+    <nav class="rj-toc" aria-label="On this page">
+      <p class="rj-toc-title">on this page</p>
+      <ol>
+        <li><a href="#controls">Validation figure</a></li>
+        <li><a href="#suite">Validation suite summary</a></li>
+        <li><a href="#propagation">Spatio-temporal propagation</a></li>
+        <li><a href="#limitations">Limitations &amp; predictions</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="rj-main" id="main">
+    <header class="rj-header">
+      <p class="rj-kind">validation &amp; scope · numerical and biological checks</p>
+      <h1>Validation, Controls &amp; Scientific Limitations</h1>
+      <p class="rj-lede">Quantitative verification of numerical convergence, sensory network ablations, false-alarm damping, and explicit model boundaries.</p>
+    </header>
+
+    <section class="rj-section" id="controls">
+      <h2>Numerical convergence, baseline &amp; ablations</h2>
+      <figure class="rj-figure rj-wide">
+        <div class="rj-figure-body">
+          <img src="assets/figures/fig2_validation_controls.svg" alt="Baseline stability, time-step convergence, false-alarm damping, and occlusion ablation">
+        </div>
+        <figcaption><b>Figure 2.</b> Numerical convergence, baseline stationarity, false-alarm damping, and 2D occlusion ablation (simulation output, $n = 12$ paired seeds per validation group; $n = 30$ in Panel A). (A) Undisturbed baseline (<code>C1</code>, $t \in [15, 90]\text{ s}$) ensemble mean and 95% bootstrap CIs for Mean NND [BL] (solid blue, left axis) and Group Polarisation $\Phi$ (dashed teal, right axis), identified in the inset legend; both remain stationary without wall collisions. (B) Time-step convergence across $\Delta t \in \{0.10, 0.05, 0.025\}\text{ s}$ (Friedman $\chi^2_F(2) = 8.52, p = 0.0141$): $\Delta t = 0.10\text{ s}$ differs from $0.05\text{ s}$ (paired Wilcoxon $W = 10.5, p = 0.0215$), whereas $0.05\text{ s}$ vs. $0.025\text{ s}$ is converged ($W = 26.5, p = 0.949$). (C) False-alarm damping ($\lambda_{\mathrm{spont}} = 0.002\text{ s}^{-1}$, zero variance $C_{\mathrm{soc}} = 0.000$ across all 12 seeds, descriptive only) and 2D occlusion ablation (<code>Occlusion ON</code> $0.473 \pm 0.185$ vs. <code>OFF</code> $0.610 \pm 0.132$; paired Wilcoxon $W = 7.5, p = 0.0098$, $\delta = +0.55$).</figcaption>
+      </figure>
+    </section>
+
+    <section class="rj-section" id="suite">
+      <h2>Validation suite summary ($n = 12$ per group)</h2>
+      <div class="rj-table-wrap rj-wide">
+        <table class="rj-table">
+          <caption>Table 1. Summary of numerical convergence, sensory ablation, spontaneous startle, and group-size scaling runs.</caption>
+          <thead>
+            <tr><th>Validation check</th><th class="num">Peak alarm ($P_{A,\max}$)</th><th class="num">Direct chem ($C_{\mathrm{chem}}$)</th><th class="num">Social ($C_{\mathrm{soc}}$)</th><th class="num">Acute NND [BL]</th><th>Interpretation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>dt = 0.10 s</code></td><td class="num">$0.585 \pm 0.206$</td><td class="num">$0.305 \pm 0.100$</td><td class="num">$0.292 \pm 0.127$</td><td class="num">$1.537 \pm 0.107$</td><td>Coarse step under-resolves fast turns.</td></tr>
+            <tr><td><code>dt = 0.05 s</code> (default)</td><td class="num">$0.760 \pm 0.234$</td><td class="num">$0.313 \pm 0.037$</td><td class="num">$0.473 \pm 0.185$</td><td class="num">$1.466 \pm 0.158$</td><td>Converged against $\Delta t = 0.025\text{ s}$.</td></tr>
+            <tr><td><code>dt = 0.025 s</code></td><td class="num">$0.777 \pm 0.220$</td><td class="num">$0.312 \pm 0.028$</td><td class="num">$0.477 \pm 0.196$</td><td class="num">$1.465 \pm 0.185$</td><td>Confirms $\sqrt{\Delta t}$ numerical stability.</td></tr>
+            <tr><td><code>Occlusion ON (C3)</code></td><td class="num">$0.760 \pm 0.234$</td><td class="num">$0.313 \pm 0.037$</td><td class="num">$0.473 \pm 0.185$</td><td class="num">$1.466 \pm 0.158$</td><td>2D line-of-sight restricts cascade reach.</td></tr>
+            <tr><td><code>Occlusion OFF</code></td><td class="num">$0.893 \pm 0.134$</td><td class="num">$0.305 \pm 0.030$</td><td class="num">$0.610 \pm 0.132$</td><td class="num">$1.396 \pm 0.120$</td><td>Unoccluded vision overestimates spread.</td></tr>
+            <tr><td><code>Spont_Subcrit</code> ($\lambda_{\mathrm{spont}}=0.002$)</td><td class="num">$0.043 \pm 0.012$</td><td class="num">$0.000 \pm 0.000$</td><td class="num">$0.000 \pm 0.000$</td><td class="num">$1.780 \pm 0.016$</td><td>Zero false-alarm cascades (Poel et al., 2022).</td></tr>
+            <tr><td><code>N = 25</code> / <code>50</code> / <code>100</code></td><td class="num">$0.950$ / $0.760$ / $0.316$</td><td class="num">$0.353$ / $0.313$ / $0.192$</td><td class="num">$0.603$ / $0.473$ / $0.175$</td><td class="num">$1.33$ / $1.47$ / $1.65$</td><td>Fixed-width cue excites smaller fraction in large shoals.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rj-section" id="propagation">
+      <h2>Spatio-temporal propagation evidence</h2>
+      <p>In <code>C3</code>, socially acquired alarm transitions lag direct olfactory transitions by $5.56 \pm 0.93\text{ s}$ and exhibit positive Pearson correlation ($r = 0.47 \pm 0.26$) between onset time and distance from the chemical seed centroid at $t_{\mathrm{warmup}}$, confirming outward sequential wave propagation rather than simultaneous common-stimulus response.</p>
+    </section>
+
+    <section class="rj-section" id="limitations">
+      <h2>Known limitations &amp; testable wet-lab predictions</h2>
+      <div class="rj-callout is-caution">
+        <p class="rj-callout-title">Empirical validation boundary</p>
+        <p>FearFlow v2 is not calibrated to tracked experimental zebrafish trajectories. Exact empirical parameter values require fitting to multi-fish tracking data; current outputs establish qualitative mechanisms and comparative regime predictions rather than empirical point estimates.</p>
+      </div>
+      <ul>
+        <li><strong>Dimensional &amp; gait idealization:</strong> Uses 2D open space and continuous speed rather than 3D vertical geotaxis and burst-and-coast bouts (Calovi et al., 2018).</li>
+        <li><strong>Testable prediction 1:</strong> Blocking oxytocinergic visual distress recognition (<code>oxtr</code> knockouts; Akinrinade et al., 2023) in free-swimming shoals exposed to a localized <em>Schreckstoff</em> puff will abolish secondary cascade amplification (<code>C3 &rarr; C2</code>) while preserving primary plume responders.</li>
+        <li><strong>Testable prediction 2:</strong> Higher baseline shoal density will amplify visual cascade extent under identical localized cue volume via shorter nearest-neighbour coupling (Sosna et al., 2019), whereas calm bystanders will accelerate recovery via social buffering (Faustino et al., 2017).</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer class="rj-footer">
+  <div class="rj-container">
+    <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
+    <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
+  </div>
+</footer>
 </body>
 </html>
