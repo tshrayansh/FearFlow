@@ -6,7 +6,8 @@ date-released: "2026-12-10"
 license: "MIT"
 repository-code: "https://github.com/tshrayansh/FearFlow"
 authors:
-  - name: "Shrayansh"
+  - family-names: "Tiwari"
+    given-names: "Shrayansh"
     alias: "tshrayansh"
 keywords:
   - "zebrafish"
