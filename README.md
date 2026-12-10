@@ -2,7 +2,6 @@
 ### *In Silico* Disambiguation of Olfactory Alarm Sensing, Observable-Kinematic Visual Contagion, and Social Buffering in *Danio rerio*
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Tests](https://img.shields.io/badge/tests-9%20passed-brightgreen.svg)](zebrafish_alarm_abm/tests/test_abm.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Author:** Shrayansh (`@tshrayansh`)  
