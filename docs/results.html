@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — FearFlow</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">FearFlow <span>v2.0</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="background.html">Background</a>
+        <a href="model.html">Model</a>
+        <a href="methods.html">Methods</a>
+        <a class="active" href="results.html">Results</a>
+        <a href="validation.html">Validation</a>
+        <a href="literature.html">Literature</a>
+        <a href="docs.html">Docs</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Simulation Results &amp; Quantitative Synthesis</h1>
+    <p class="lead">All figures and summary statistics below are generated directly from reproducible simulation outputs in <code>results/</code> (<code>core_experiments_summary.csv</code>, <code>hypothesis_test_results.csv</code>, and <code>sensitivity_sweep_summary.csv</code>).</p>
+
+    <h2>1. Condition Summary ($n = 30$ Paired Replicates, Mean &plusmn; SD)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Condition</th><th>$P_{A,\max}$</th><th>$C_{\mathrm{chem}}$</th><th>$C_{\mathrm{soc}}$</th><th>$\overline{\mathrm{NND}}_{\mathrm{acute}}$ [BL]</th><th>$\overline{\Phi}_{\mathrm{acute}}$</th><th>Peak Freezing</th><th>$\overline{\Phi}_{\mathrm{recov}}$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>C1 Baseline</strong></td><td>$0.000 \pm 0.000$</td><td>$0.000 \pm 0.000$</td><td>$0.000 \pm 0.000$</td><td>$1.797 \pm 0.007$</td><td>$0.956 \pm 0.002$</td><td>$0.000 \pm 0.000$</td><td>$0.954 \pm 0.002$</td></tr>
+          <tr><td><strong>C2 Chem Only</strong></td><td>$0.299 \pm 0.028$</td><td>$0.299 \pm 0.028$</td><td>$0.000 \pm 0.000$</td><td>$1.760 \pm 0.087$</td><td>$0.865 \pm 0.013$</td><td>$0.032 \pm 0.023$</td><td>$0.950 \pm 0.011$</td></tr>
+          <tr><td><strong>C3 Full Coupled</strong></td><td><strong>$0.788 \pm 0.167$</strong></td><td>$0.303 \pm 0.030$</td><td><strong>$0.527 \pm 0.143$</strong></td><td><strong>$1.473 \pm 0.153$</strong></td><td><strong>$0.581 \pm 0.126$</strong></td><td><strong>$0.119 \pm 0.046$</strong></td><td>$0.917 \pm 0.074$</td></tr>
+          <tr><td><strong>C4 Decoupled</strong></td><td>$0.720 \pm 0.179$</td><td>$0.412 \pm 0.031$</td><td>$0.345 \pm 0.153$</td><td>$1.797 \pm 0.007$</td><td>$0.956 \pm 0.002$</td><td>$0.126 \pm 0.055$</td><td>$0.954 \pm 0.002$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Hypothesis Test Outcomes (Paired Wilcoxon Signed-Rank Tests, Holm–Bonferroni Adjusted)</h2>
+    <p>Shapiro–Wilk checks on paired differences violated normality in 4 of 7 contrasts ($p &lt; 0.05$), justifying non-parametric paired Wilcoxon signed-rank tests ($n = 30$ independent CRN replicates; agent- and frame-level pseudoreplication strictly avoided), Holm–Bonferroni multiplicity adjustment ($p_{\mathrm{holm}}$), Cliff's $\delta$, and 2,000-resample percentile bootstrap 95% CIs of paired mean differences.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hypothesis</th><th>Contrast</th><th>Metric</th><th>Median (Ref &rarr; Test)</th><th>Mean Diff [95% Boot CI]</th><th>Wilcoxon $W$</th><th>$p_{\mathrm{holm}}$</th><th>Cliff's $\delta$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>H1: Amplification</strong></td><td>C3 vs. C2</td><td><code>peak_pa</code></td><td>$0.300 \to 0.740$</td><td>$+0.489\;[+0.431, +0.545]$</td><td>$0.0$</td><td>$6.57 \times 10^{-6}$</td><td>$+1.000$</td></tr>
+          <tr><td><strong>H1: Amplification</strong></td><td>C3 vs. C2</td><td><code>c_soc</code></td><td>$0.000 \to 0.490$</td><td>$+0.527\;[+0.475, +0.579]$</td><td>$0.0$</td><td>$6.57 \times 10^{-6}$</td><td>$+1.000$</td></tr>
+          <tr><td><strong>H2a: Tightening</strong></td><td>C3 vs. C1</td><td><code>acute_nnd</code></td><td>$1.797 \to 1.484$ BL</td><td>$-0.324\;[-0.377, -0.268]$</td><td>$1.0$</td><td>$1.86 \times 10^{-8}$</td><td>$-0.933$</td></tr>
+          <tr><td><strong>H2b: Alignment</strong></td><td>C3 vs. C1</td><td><code>acute_phi</code></td><td>$0.956 \to 0.607$</td><td>$-0.375\;[-0.419, -0.331]$</td><td>$0.0$</td><td>$1.30 \times 10^{-8}$</td><td>$-1.000$</td></tr>
+          <tr><td><strong>H2c: Freezing</strong></td><td>C3 vs. C1</td><td><code>peak_freezing</code></td><td>$0.000 \to 0.120$</td><td>$+0.119\;[+0.103, +0.135]$</td><td>$0.0$</td><td>$6.57 \times 10^{-6}$</td><td>$+1.000$</td></tr>
+          <tr><td><strong>H3: Feedback</strong></td><td>C3 vs. C4</td><td><code>c_soc</code></td><td>$0.300 \to 0.490$</td><td>$+0.181\;[+0.102, +0.263]$</td><td>$63.5$</td><td>$5.07 \times 10^{-4}$</td><td>$+0.646$</td></tr>
+          <tr><td><strong>H4: Recovery</strong></td><td>C3 recov vs. acute</td><td><code>phi</code></td><td>$0.607 \to 0.949$</td><td>$+0.336\;[+0.287, +0.386]$</td><td>$0.0$</td><td>$1.30 \times 10^{-8}$</td><td>$+0.967$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="assets/figures/fig3_dynamics_and_causality.svg" alt="Time-series dynamics ribbons, causal decomposition boxplots, and motor mode repertoire">
+      <figcaption><strong>Figure 3 | Collective dynamics and causal pathway decomposition (simulation output, $n = 30$ paired replicates per condition, $N = 50$ agents).</strong> (A–C) Mean trajectories (<code>C1</code> solid steel blue, <code>C2</code> solid ochre, <code>C3</code> solid crimson, <code>C4</code> dashed purple so overlapping <code>C1</code> trajectories remain visible) with 2,000-resample 95% percentile bootstrap CIs over $t \in [15, 90]\text{ s}$; amber band marks the 3 s chemical pulse ($25\text{–}28\text{ s}$). (A) Alarm prevalence $P_A(t)$. (B) Mean NND [BL] relative to the $1.80\text{ BL}$ dotted equilibrium line, showing acute tightening in <code>C3</code> followed by post-bout straggler dispersion. (C) Group polarisation $\Phi(t)$ disruption and recovery. (D) Mutually exclusive primary onset fractions ($C_{\mathrm{chem}}$ teal, $C_{\mathrm{soc}}$ cobalt; boxplots + replicate dots; Holm-adjusted paired Wilcoxon *** $p_{\mathrm{holm}} &lt; 0.001$). (E) Biphasic <code>Darting</code> (crimson) and <code>Freezing</code> (slate) repertoire in <code>C3</code>. Qualification: <code>C4</code> emits a movement-decoupled visual flag while movement remains calm.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/figures/fig4_statespace_tightening.svg" alt="Collective state-space trajectory and replicate-level tightening vs alignment shifts">
+      <figcaption><strong>Figure 4 | State-space trajectory and replicate-level geometric reorganization (simulation output, $n = 30$ paired replicates per condition, $t \ge 15\text{ s}$).</strong> (A) Ensemble trajectory in $(\mathrm{NND}, \Phi)$: <code>C1</code> equilibrium (open blue circle), <code>C2</code> excursion (ochre line), and <code>C3</code> path coloured by simulation time $t$ with progression arrows from cue onset ($t = 25\text{ s}$, blue circle) through acute tightening/disruption (red triangle) to recovery ($t = 90\text{ s}$, teal square). (B) Paired shifts $\Delta\mathrm{NND}_{\mathrm{acute}}$ [BL] vs. $\Delta\Phi_{\mathrm{acute}}$ across all 120 runs (<code>C1</code> open blue rings and <code>C4</code> purple diamonds coincide at $(0, 0)$). All 30 <code>C3</code> replicates tighten ($\Delta\mathrm{NND} = -0.324\text{ BL}$, $p_{\mathrm{holm}} = 1.86 \times 10^{-8}, \delta = -0.933$).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="assets/figures/fig5_phase_diagram.svg" alt="2D parameter regime heatmap across beta_soc and theta_soc">
+      <figcaption><strong>Figure 5 | Regime boundary and transition variability across visual contagion rate ($\beta_{\mathrm{soc}}$) and fractional threshold ($\Theta_{\mathrm{soc}}$) (simulation sweep, $n = 16$ replicates/cell, 400 runs).</strong> (A) Mean primary social incidence $C_{\mathrm{soc}}$. (B) Within-cell replicate $\mathrm{SD}(C_{\mathrm{soc}})$, peaking along the transition ridge. Asterisks and dashed black box mark the calibrated <code>C3</code> setting ($\beta_{\mathrm{soc}} = 1.55\text{ s}^{-1}, \Theta_{\mathrm{soc}} = 0.22$). Global monotonic trends are verified by Spearman correlation ($\beta_{\mathrm{soc}}$: $\rho = +0.734, p = 9.14 \times 10^{-69}$; $\Theta_{\mathrm{soc}}$: $\rho = -0.498, p = 1.82 \times 10^{-26}$); exploratory cell-pair $p$-values are omitted.</figcaption>
+    </figure>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FearFlow — Computational Collective Behaviour Research Resource</span>
+      <span>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
+    </div>
+  </footer>
+</body>
+</html>

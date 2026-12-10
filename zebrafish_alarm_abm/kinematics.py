@@ -1,15 +1,17 @@
 """
-Kinematics module for the Zebrafish Alarm Contagion ABM.
-Implements the 2D Couzin metric-zonal collective movement framework:
-  - Repulsion (omnidirectional), Orientation, and Attraction zones
-  - Rear visual blind angle masking
-  - Soft repulsive arena wall avoidance
-  - Turn-rate clamped heading and position integration
+Kinematics and Visual Sensory Network module for FearFlow (v2).
+
+Implements:
+  - Fast vectorized 2D pairwise geometry, bearing angles, and anterior visual FOV
+  - 2D line-of-sight angular occlusion (Strandburg-Peshkin et al., 2013)
+  - Smooth state-dependent Couzin zonal forces with personal-space compression
+  - Open-domain or soft-walled boundary handling with zero-vector heading safety
+  - Dimensionally consistent sqrt(dt)-scaled angular diffusion and kinematic observables
 """
 
 import numpy as np
 from typing import Tuple
-from .config import SimulationConfig, STATE_A_CHEM, STATE_A_SOC
+from .config import SimulationConfig, MODE_CALM, MODE_DARTING, MODE_FREEZING
 
 
 def wrap_to_pi(angles: np.ndarray) -> np.ndarray:
@@ -20,128 +22,130 @@ def wrap_to_pi(angles: np.ndarray) -> np.ndarray:
 def compute_pairwise_geometry(
     positions: np.ndarray,
     headings: np.ndarray,
-    blind_angle: float
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    blind_angle: float,
+    body_width: float = 0.25,
+    use_occlusion: bool = True,
+    max_vis_range: float = 12.0
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
-    Computes pairwise relative displacement vectors, Euclidean distances,
-    and visual field-of-view boolean mask for all N agents.
-
-    Parameters:
-      positions: (N, 2) array of Cartesian coordinates [BL]
-      headings: (N,) array of heading angles [rad]
-      blind_angle: rear blind cone angle phi_blind [rad]
-
-    Returns:
-      dist: (N, N) pairwise distance matrix
-      unit_r: (N, N, 2) unit direction vectors from agent i to agent j
-      in_visual_cone: (N, N) boolean mask; True if neighbour j is in agent i's FOV
+    Computes pairwise displacement vectors, distances, FOV mask, and 2D
+    line-of-sight occlusion-aware visual perception mask.
     """
     num_agents = positions.shape[0]
-
-    # Relative displacement vector r_ij = x_j - x_i
-    # dr[i, j, :] = positions[j] - positions[i]
     dr = positions[np.newaxis, :, :] - positions[:, np.newaxis, :]
-    dist = np.linalg.norm(dr, axis=-1)
+    dist = np.hypot(dr[:, :, 0], dr[:, :, 1])
 
-    # Unit displacement vector from i to j (safe from zero-division on diagonal)
     safe_dist = np.maximum(dist, 1e-9)[:, :, np.newaxis]
     unit_r = dr / safe_dist
 
-    # Agent heading unit vectors v_i = (cos(theta_i), sin(theta_i))
+    # Anterior FOV check via dot product v_i . r_ij >= cos(pi - phi_blind / 2)
     heading_vecs = np.column_stack([np.cos(headings), np.sin(headings)])
+    cos_bearing = np.einsum("ik,ijk->ij", heading_vecs, unit_r)
+    cos_fov_thresh = np.cos(np.pi - (blind_angle / 2.0))
+    in_fov = (cos_bearing >= cos_fov_thresh) & (dist <= max_vis_range)
+    np.fill_diagonal(in_fov, False)
 
-    # Dot product v_i . r_ij to compute bearing angle psi_ij
-    # heading_vecs[:, None, :] has shape (N, 1, 2); unit_r has shape (N, N, 2)
-    dot = np.sum(heading_vecs[:, np.newaxis, :] * unit_r, axis=-1)
-    dot = np.clip(dot, -1.0, 1.0)
-    psi = np.arccos(dot)
+    if not use_occlusion or num_agents <= 2:
+        return dist, unit_r, in_fov, in_fov.copy()
 
-    # In visual field if bearing psi <= pi - phi_blind / 2
-    max_visible_angle = np.pi - (blind_angle / 2.0)
-    in_visual_cone = (psi <= max_visible_angle)
+    # Cosine of angular half-width subtended by fish k at distance d_ik
+    cos_half_ang = 1.0 / np.sqrt(1.0 + (0.5 * body_width / np.maximum(dist, 0.25)) ** 2)
 
-    # Exclude self-interaction
-    np.fill_diagonal(in_visual_cone, False)
+    if num_agents <= 80:
+        # Vectorized 2D angular occlusion using unit-vector dot products (zero trig overhead)
+        cos_sep = np.einsum("ijk,ilk->ijl", unit_r, unit_r)
+        is_closer = dist[:, np.newaxis, :] < dist[:, :, np.newaxis]
+        occluded_by_k = is_closer & in_fov[:, np.newaxis, :] & (cos_sep >= cos_half_ang[:, np.newaxis, :])
+        occluded = np.any(occluded_by_k, axis=2)
+    else:
+        abs_angle = np.arctan2(dr[:, :, 1], dr[:, :, 0])
+        rel_bearing = wrap_to_pi(abs_angle - headings[:, np.newaxis])
+        half_ang = np.arctan2(0.5 * body_width, np.maximum(dist, 0.25))
+        two_pi = 2.0 * np.pi
+        occluded = np.zeros((num_agents, num_agents), dtype=bool)
+        for i in range(num_agents):
+            fov_idx = np.flatnonzero(in_fov[i])
+            if len(fov_idx) <= 1:
+                continue
+            d_sub = dist[i, fov_idx]
+            b_sub = rel_bearing[i, fov_idx]
+            hw_sub = half_ang[i, fov_idx]
+            is_closer = d_sub[np.newaxis, :] < d_sub[:, np.newaxis]
+            raw_sep = np.abs(b_sub[:, np.newaxis] - b_sub[np.newaxis, :])
+            ang_sep = np.minimum(raw_sep, two_pi - raw_sep)
+            occ_sub = np.any(is_closer & (ang_sep <= hw_sub[np.newaxis, :]), axis=1)
+            occluded[i, fov_idx] = occ_sub
 
-    return dist, unit_r, in_visual_cone
+    visible_mask = in_fov & (~occluded)
+    return dist, unit_r, in_fov, visible_mask
 
 
 def compute_couzin_vectors(
     dist: np.ndarray,
     unit_r: np.ndarray,
     headings: np.ndarray,
-    in_visual_cone: np.ndarray,
-    states: np.ndarray,
-    cfg: SimulationConfig,
-    frozen_kinematics: bool = False
+    visible_mask: np.ndarray,
+    modes: np.ndarray,
+    arousal: np.ndarray,
+    cfg: SimulationConfig
 ) -> np.ndarray:
     """
-    Evaluates concentric Couzin interaction zones (Repulsion, Orientation, Attraction)
-    with biological priority: Repulsion overrides Orientation and Attraction.
-
-    Parameters:
-      dist: (N, N) distance matrix
-      unit_r: (N, N, 2) unit vectors from i to j
-      headings: (N,) heading angles [rad]
-      in_visual_cone: (N, N) boolean mask for visual FOV
-      states: (N,) discrete behavioural state array
-      cfg: SimulationConfig parameter dataclass
-      frozen_kinematics: If True, all agents use baseline movement parameters
-
-    Returns:
-      desired_social_vecs: (N, 2) desired heading vectors from social interaction
+    Computes vectorized social steering vectors combining smooth personal-space
+    repulsion with occlusion-aware orientation and attraction.
     """
     num_agents = dist.shape[0]
     heading_vecs = np.column_stack([np.cos(headings), np.sin(headings)])
 
-    # Zone masks
-    # Repulsion is omnidirectional (lateral line + vision)
-    repulsion_mask = (dist <= cfg.r_repulsion)
-    np.fill_diagonal(repulsion_mask, False)
+    if cfg.decoupled_kinematics:
+        eff_dart = np.zeros(num_agents, dtype=bool)
+        eff_arousal = np.zeros(num_agents, dtype=np.float64)
+    else:
+        eff_dart = (modes == MODE_DARTING)
+        eff_arousal = arousal
 
-    # Orientation and Attraction are gated by visual cone
-    orientation_mask = (dist > cfg.r_repulsion) & (dist <= cfg.r_orientation) & in_visual_cone
-    attraction_mask = (dist > cfg.r_orientation) & (dist <= cfg.r_attraction) & in_visual_cone
+    # State-dependent personal space radius (compresses smoothly with arousal)
+    r_rep_i = cfg.r_repulsion_calm - eff_arousal * (cfg.r_repulsion_calm - cfg.r_repulsion_alarm)
+    r_rep_mat = r_rep_i[:, np.newaxis]
 
-    desired_social_vecs = np.zeros((num_agents, 2), dtype=np.float64)
+    rep_mask = (dist <= r_rep_mat)
+    np.fill_diagonal(rep_mask, False)
+    hard_mask = (dist <= cfg.r_hard_core)
+    np.fill_diagonal(hard_mask, False)
 
-    for i in range(num_agents):
-        rep_neighbors = np.where(repulsion_mask[i])[0]
+    rep_strength = np.where(
+        rep_mask,
+        np.maximum(0.0, (r_rep_mat - dist) / np.maximum(r_rep_mat - cfg.r_hard_core, 0.25)) + 0.25,
+        0.0
+    )
+    f_rep = -np.sum(rep_strength[:, :, np.newaxis] * unit_r, axis=1)
 
-        if len(rep_neighbors) > 0:
-            # Case 1: Repulsion active - strictly prioritize collision avoidance
-            # d_soc = - sum_j (r_ij / ||r_ij||)
-            desired_social_vecs[i] = -np.sum(unit_r[i, rep_neighbors], axis=0)
-        else:
-            # Case 2: Repulsion empty - evaluate state-dependent alignment and attraction
-            is_alarmed = (states[i] in (STATE_A_CHEM, STATE_A_SOC)) and (not frozen_kinematics)
-            w_o = cfg.w_orient_alarm if is_alarmed else cfg.w_orient_baseline
-            w_a = cfg.w_attract_alarm if is_alarmed else cfg.w_attract_baseline
+    ori_mask = (dist > r_rep_mat) & (dist <= cfg.r_orientation) & visible_mask
+    att_mask = (dist > r_rep_mat) & (dist <= cfg.r_attraction) & visible_mask
 
-            ori_neighbors = np.where(orientation_mask[i])[0]
-            att_neighbors = np.where(attraction_mask[i])[0]
+    ori_counts = np.count_nonzero(ori_mask, axis=1)
+    sum_ori = ori_mask.astype(np.float64) @ heading_vecs
+    norm_ori = np.linalg.norm(sum_ori, axis=1, keepdims=True)
+    u_ori = np.where(norm_ori > 1e-9, sum_ori / np.maximum(norm_ori, 1e-9), 0.0)
 
-            u_o = np.zeros(2, dtype=np.float64)
-            if len(ori_neighbors) > 0:
-                sum_ori = np.sum(heading_vecs[ori_neighbors], axis=0)
-                norm_ori = np.linalg.norm(sum_ori)
-                if norm_ori > 1e-9:
-                    u_o = sum_ori / norm_ori
+    att_counts = np.count_nonzero(att_mask, axis=1)
+    sum_att = np.sum(att_mask[:, :, np.newaxis] * unit_r, axis=1)
+    norm_att = np.linalg.norm(sum_att, axis=1, keepdims=True)
+    u_att = np.where(norm_att > 1e-9, sum_att / np.maximum(norm_att, 1e-9), 0.0)
 
-            u_a = np.zeros(2, dtype=np.float64)
-            if len(att_neighbors) > 0:
-                sum_att = np.sum(unit_r[i, att_neighbors], axis=0)
-                norm_att = np.linalg.norm(sum_att)
-                if norm_att > 1e-9:
-                    u_a = sum_att / norm_att
+    w_o = np.where(eff_dart, cfg.w_orient_dart, cfg.w_orient_calm)[:, np.newaxis]
+    w_a = np.where(eff_dart, cfg.w_attract_dart, cfg.w_attract_calm)[:, np.newaxis]
 
-            if len(ori_neighbors) > 0 or len(att_neighbors) > 0:
-                desired_social_vecs[i] = (w_o * u_o) + (w_a * u_a)
-            else:
-                # Maintain current swimming heading when isolated
-                desired_social_vecs[i] = heading_vecs[i]
+    social_align_att = (w_o * u_ori) + (w_a * u_att)
+    has_hard_rep = np.any(hard_mask, axis=1)[:, np.newaxis]
+    has_any_social = (ori_counts > 0) | (att_counts > 0) | np.any(rep_mask, axis=1)
 
-    return desired_social_vecs
+    desired = np.where(
+        has_hard_rep,
+        f_rep,
+        (cfg.w_repulsion * f_rep) + social_align_att
+    )
+    desired = np.where(has_any_social[:, np.newaxis], desired, heading_vecs)
+    return desired
 
 
 def compute_wall_avoidance(
@@ -149,27 +153,20 @@ def compute_wall_avoidance(
     arena_size: float,
     wall_margin: float
 ) -> np.ndarray:
-    """
-    Computes soft boundary repulsion forces directed inward away from tank walls.
-    Proportional to penetration depth within wall_margin.
-    """
+    """Computes soft inward wall repulsion vectors when boundary_mode == 'walled'."""
     wall_vecs = np.zeros_like(positions)
     x = positions[:, 0]
     y = positions[:, 1]
 
-    # Left wall (x = 0)
     mask_left = x < wall_margin
     wall_vecs[mask_left, 0] += (wall_margin - x[mask_left]) / wall_margin
 
-    # Right wall (x = arena_size)
     mask_right = x > (arena_size - wall_margin)
     wall_vecs[mask_right, 0] -= (x[mask_right] - (arena_size - wall_margin)) / wall_margin
 
-    # Bottom wall (y = 0)
     mask_bottom = y < wall_margin
     wall_vecs[mask_bottom, 1] += (wall_margin - y[mask_bottom]) / wall_margin
 
-    # Top wall (y = arena_size)
     mask_top = y > (arena_size - wall_margin)
     wall_vecs[mask_top, 1] -= (y[mask_top] - (arena_size - wall_margin)) / wall_margin
 
@@ -181,57 +178,59 @@ def update_kinematics(
     headings: np.ndarray,
     social_vecs: np.ndarray,
     wall_vecs: np.ndarray,
-    states: np.ndarray,
+    modes: np.ndarray,
     cfg: SimulationConfig,
-    rng: np.random.Generator,
-    frozen_kinematics: bool = False
-) -> Tuple[np.ndarray, np.ndarray]:
+    rng: np.random.Generator
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
-    Combines social vectors, soft wall avoidance, state-dependent Gaussian noise,
-    and physiological turn-rate limits to update agent headings and positions.
-
-    Returns:
-      new_positions: (N, 2) updated Cartesian coordinates [BL]
-      new_headings: (N,) updated heading angles [rad]
+    Updates headings and positions using zero-vector safe target angles,
+    turn-rate clamped social steering + sqrt(dt)-scaled angular diffusion,
+    and freezing immobility.
     """
     num_agents = positions.shape[0]
 
-    # Normalize social vectors
     social_norm = np.linalg.norm(social_vecs, axis=-1, keepdims=True)
-    safe_social_norm = np.maximum(social_norm, 1e-9)
-    u_soc = social_vecs / safe_social_norm
+    u_soc = np.where(social_norm > 1e-9, social_vecs / np.maximum(social_norm, 1e-9), 0.0)
 
-    # Combine social vector with soft wall avoidance
-    combined_vecs = u_soc + (cfg.wall_weight * wall_vecs)
-    target_angles = np.arctan2(combined_vecs[:, 1], combined_vecs[:, 0])
+    if cfg.boundary_mode == "walled":
+        combined_vecs = u_soc + (cfg.wall_weight * wall_vecs)
+    else:
+        combined_vecs = u_soc
 
-    # Assign state-dependent noise standard deviation, turn rate, and speed
-    is_alarmed = np.isin(states, (STATE_A_CHEM, STATE_A_SOC))
-    if frozen_kinematics:
-        is_alarmed = np.zeros(num_agents, dtype=bool)
+    comb_norm = np.linalg.norm(combined_vecs, axis=-1)
+    valid_vec = comb_norm > 1e-9
+    target_angles = np.where(
+        valid_vec,
+        np.arctan2(combined_vecs[:, 1], combined_vecs[:, 0]),
+        headings
+    )
 
-    noise_sd = np.where(is_alarmed, cfg.noise_sd_alarm, cfg.noise_sd_baseline)
-    omega_max = np.where(is_alarmed, cfg.omega_max_alarm, cfg.omega_max_baseline)
-    speed = np.where(is_alarmed, cfg.v_alarm, cfg.v_baseline)
+    if cfg.decoupled_kinematics:
+        is_dart = np.zeros(num_agents, dtype=bool)
+        is_freeze = np.zeros(num_agents, dtype=bool)
+    else:
+        is_dart = (modes == MODE_DARTING)
+        is_freeze = (modes == MODE_FREEZING)
 
-    # Add Gaussian angular noise (erratic zig-zagging in alarm state)
-    noise = rng.normal(loc=0.0, scale=noise_sd, size=num_agents)
-    desired_angles = target_angles + noise
+    noise_scale = np.where(is_dart, cfg.noise_sd_dart, cfg.noise_sd_calm)
+    omega_max = np.where(is_dart, cfg.omega_max_dart, cfg.omega_max_calm)
+    speeds = np.where(is_freeze, cfg.v_freeze, np.where(is_dart, cfg.v_dart, cfg.v_calm))
 
-    # Compute angular difference and clamp by maximum turning rate
-    angle_diff = wrap_to_pi(desired_angles - headings)
+    steer_diff = wrap_to_pi(target_angles - headings)
     max_turn_step = omega_max * cfg.dt
-    clamped_turn = np.clip(angle_diff, -max_turn_step, max_turn_step)
+    clamped_steer = np.clip(steer_diff, -max_turn_step, max_turn_step)
 
-    # New headings
-    new_headings = wrap_to_pi(headings + clamped_turn)
+    wiener_noise = rng.normal(loc=0.0, scale=noise_scale * np.sqrt(cfg.dt), size=num_agents)
+    total_turn = np.where(is_freeze, 0.0, np.clip(clamped_steer + wiener_noise, -max_turn_step, max_turn_step))
 
-    # Position integration: x(t + dt) = x(t) + v * [cos(theta), sin(theta)] * dt
+    new_headings = wrap_to_pi(headings + total_turn)
+    turn_rates = np.abs(total_turn) / cfg.dt
+
     step_vecs = np.column_stack([np.cos(new_headings), np.sin(new_headings)])
-    new_positions = positions + (speed[:, np.newaxis] * step_vecs * cfg.dt)
+    new_positions = positions + (speeds[:, np.newaxis] * step_vecs * cfg.dt)
 
-    # Soft boundary safeguard to prevent numerical boundary clipping
-    new_positions[:, 0] = np.clip(new_positions[:, 0], 0.1, cfg.arena_size - 0.1)
-    new_positions[:, 1] = np.clip(new_positions[:, 1], 0.1, cfg.arena_size - 0.1)
+    if cfg.boundary_mode == "walled":
+        new_positions[:, 0] = np.clip(new_positions[:, 0], 0.1, cfg.arena_size - 0.1)
+        new_positions[:, 1] = np.clip(new_positions[:, 1], 0.1, cfg.arena_size - 0.1)
 
-    return new_positions, new_headings
+    return new_positions, new_headings, speeds, turn_rates

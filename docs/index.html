@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FearFlow — Zebrafish Alarm Contagion &amp; Collective Behaviour ABM</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">FearFlow <span>v2.0</span></a>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="background.html">Background</a>
+        <a href="model.html">Model</a>
+        <a href="methods.html">Methods</a>
+        <a href="results.html">Results</a>
+        <a href="validation.html">Validation</a>
+        <a href="literature.html">Literature</a>
+        <a href="docs.html">Docs</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>FearFlow: Collective Alarm Propagation &amp; Social Buffering in Zebrafish</h1>
+    <p class="lead">A mechanistic, open-source agent-based model disambiguating direct olfactory alarm sensing, observable-kinematic visual fear contagion, 2D sensory occlusion, and collective spatial reorganization in <em>Danio rerio</em>.</p>
+
+    <div class="meta-bar">
+      <span><strong>Species System:</strong> <em>Danio rerio</em> (Zebrafish)</span>
+      <span><strong>Campaign Scale:</strong> 628 stochastic runs (120 core + 400 grid + 108 validation)</span>
+      <span><strong>Licence:</strong> MIT</span>
+      <span><a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Central Research Question</div>
+      In a freely shoaling zebrafish group exposed to a localized chemical alarm pulse (<em>Schreckstoff</em>), how do observable antipredator kinematics (darting and freezing), 2D visual occlusion, and calm-neighbour social buffering interact to govern whether alarm propagates as a damped wave or a shoal-wide cascade—and how does alarm-induced shoal tightening feed back onto transmission?
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Visual Social Amplification</h3>
+        <div class="kpi-val">29.9% &rarr; 78.8%</div>
+        <div class="kpi-sub">Mean peak alarm prevalence rises from direct cue exposure alone (<code>C2</code>) to coupled visual contagion (<code>C3</code>, $p = 1.71 \times 10^{-6}$).</div>
+      </div>
+      <div class="card">
+        <h3>Alarm-Induced Shoal Tightening</h3>
+        <div class="kpi-val">1.80 &rarr; 1.47 BL</div>
+        <div class="kpi-sub">Acute nearest-neighbour distance contracts during threat (<code>C3</code> vs. <code>C1</code>, $p = 3.73 \times 10^{-9}$, Cliff's $\delta = -0.93$).</div>
+      </div>
+      <div class="card">
+        <h3>Structural Density Feedback</h3>
+        <div class="kpi-val">52.7% vs. 34.5%</div>
+        <div class="kpi-sub">Primary social incidence is significantly higher in full coupled kinematics (<code>C3</code>) than movement-decoupled control (<code>C4</code>, $p = 5.07 \times 10^{-4}$).</div>
+      </div>
+      <div class="card">
+        <h3>False-Alarm Robustness</h3>
+        <div class="kpi-val">0.0% Cascade</div>
+        <div class="kpi-sub">Sporadic spontaneous startles ($\lambda_{\mathrm{spont}} = 0.002\text{ s}^{-1}$) remain subcritical under threshold + social buffering ($n = 12$).</div>
+      </div>
+    </div>
+
+    <figure>
+      <img src="assets/figures/fig1_model_architecture.svg" alt="FearFlow v2 architecture overview">
+      <figcaption><strong>Overview | FearFlow v2 framework (conceptual model schematic, non-empirical).</strong> (A) 2D occlusion-aware visual perception network and Gaussian chemical cue field. (B) Continuous defensive arousal $F_i(t)$, sensory adaptation $R_i(t)$, and motor modes (Calm, Darting, Freezing). See <a href="model.html">Model</a> for complete equations.</figcaption>
+    </figure>
+
+    <h2>Project Objectives &amp; Navigation</h2>
+    <ul>
+      <li><strong>Mechanistic Validity (<a href="model.html">Model</a>):</strong> Replace telepathic label-passing with observable-kinematic visual detection, 2D angular occlusion, social buffering, and freezing/darting motor phenotypes.</li>
+      <li><strong>Controlled Disambiguation (<a href="methods.html">Methods</a> &amp; <a href="results.html">Results</a>):</strong> Paired common-random-number comparisons across <code>C1–C4</code> ($n = 30$) plus a $5 \times 5$ phase diagram ($n = 16$/cell).</li>
+      <li><strong>Numerical &amp; Biological Validation (<a href="validation.html">Validation</a>):</strong> Time-step convergence ($\Delta t \in \{0.10, 0.05, 0.025\}\text{ s}$), occlusion ablation, spontaneous false-alarm damping, and group-size scaling.</li>
+      <li><strong>Full Reproducibility (<a href="docs.html">Docs</a> &amp; <a href="literature.html">Literature</a>):</strong> Pure-Python package with 9 passing <code>pytest</code> checks and a 24-paper DOI-verified bibliography.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FearFlow — Computational Collective Behaviour Research Resource</span>
+      <span>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
+    </div>
+  </footer>
+</body>
+</html>

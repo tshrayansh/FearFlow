@@ -1,0 +1,9 @@
+Analysis,Groups,Metric,n_per_group,Test,Statistic,p_value,Effect_or_Diff,Note
+dt_convergence_omnibus,"dt in {0.10, 0.05, 0.025} s",peak_pa,12,Friedman chi2 (df=2),8.521739130434772,0.014110027484896164,0.19166666666666676,Significant omnibus difference driven by coarse dt=0.10 s
+dt_convergence_pair,dt=0.10 vs 0.05,peak_pa,12,Paired Wilcoxon signed-rank,10.5,0.021484375,0.4444444444444444,Under-resolved coarse step
+dt_convergence_pair,dt=0.05 vs 0.025,peak_pa,12,Paired Wilcoxon signed-rank,26.5,0.94921875,0.05555555555555555,Converged (ns)
+occlusion_ablation,Occlusion_OFF vs Occlusion_ON (C3),c_soc,12,Paired Wilcoxon signed-rank,7.5,0.009765625,0.5486111111111112,Mean diff = +0.137
+shoal_size_scaling,"N in {25, 50, 100}",c_soc,12,Kruskal-Wallis H (df=2),19.223845622219358,6.692601441990741e-05,-0.42833333333333323,Fixed cue width excites smaller fraction in large shoals
+false_alarm_damping_descriptive,Spont_Subcrit (lambda=0.002/s),c_soc,12,Descriptive only (zero variance),0.0,,0.0,All 12 replicates yielded c_soc = 0.000; inferential test inappropriate
+sensitivity_trend_beta,5x5 grid (400 runs),beta_soc vs c_soc,400,Spearman rank correlation,0.7336236592426413,9.140501719672878e-69,0.7336236592426413,Monotonic trend across grid; pairwise cell p-values avoided
+sensitivity_trend_theta,5x5 grid (400 runs),theta_soc vs c_soc,400,Spearman rank correlation,-0.49807201924538735,1.8190650036628897e-26,-0.49807201924538735,Monotonic trend across grid; pairwise cell p-values avoided

@@ -57,5 +57,6 @@ htmlcov/
 *.swo
 *~
 
-# Project archive (non-public plans, drafts, and archived manuscripts)
+# Project archive & internal handover memory (non-public plans, drafts, logs)
 archive/
+PROJECT_MEMORY.md

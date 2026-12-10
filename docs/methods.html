@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methods &amp; Parameters — FearFlow</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">FearFlow <span>v2.0</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="background.html">Background</a>
+        <a href="model.html">Model</a>
+        <a class="active" href="methods.html">Methods</a>
+        <a href="results.html">Results</a>
+        <a href="validation.html">Validation</a>
+        <a href="literature.html">Literature</a>
+        <a href="docs.html">Docs</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Computational Methods &amp; Simulation Protocol</h1>
+    <p class="lead">Traceable software architecture, paired common-random-number (CRN) experimental design, and complete parameter dictionary.</p>
+
+    <h2>1. Experimental Conditions ($n = 30$ Paired CRN Replicates)</h2>
+    <p>Each replicate runs for $90.0\text{ s}$ at $\Delta t = 0.05\text{ s}$ ($1{,}800$ steps) with $N = 50$ agents initialized in a $6.5\text{ BL}$ disk and equilibrated for $25.0\text{ s}$ before cue onset. Using paired seeds ($1001\text{–}1030$), pre-cue trajectories ($t &lt; 25.0\text{ s}$) are bit-for-bit identical across all four conditions:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Condition Name</th><th>Olfactory Drive ($\alpha_{\mathrm{chem}}$)</th><th>Visual Contagion ($\beta_{\mathrm{soc}}$)</th><th>Movement Coupling</th><th>Biological Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>C1</code></td><td>Undisturbed Baseline</td><td>$0.0\text{ s}^{-1}$</td><td>$0.0\text{ s}^{-1}$</td><td>Calm baseline</td><td>Negative control for baseline spacing &amp; alignment stability.</td></tr>
+          <tr><td><code>C2</code></td><td>Direct Chemical Cue Only</td><td>$4.0\text{ s}^{-1}$</td><td>$0.0\text{ s}^{-1}$</td><td>Full state-dependent</td><td>Isolates direct olfactory responders (analogue of <code>oxtr</code> silencing; Akinrinade et al., 2023).</td></tr>
+          <tr><td><code>C3</code></td><td>Full Coupled Contagion</td><td>$4.0\text{ s}^{-1}$</td><td>$1.55\text{ s}^{-1}$</td><td>Full state-dependent</td><td>Natural coupled system using strictly observable neighbour kinematics.</td></tr>
+          <tr><td><code>C4</code></td><td>Movement-Decoupled Control</td><td>$4.0\text{ s}^{-1}$</td><td>$1.55\text{ s}^{-1}$</td><td>Locked calm (<code>decoupled_kinematics=True</code>)</td><td>Isolates topological/density feedback of shoal tightening &amp; darting on visual spread.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Parameter Dictionary (Matched to <code>config.py</code>)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Symbol</th><th>Default</th><th>Units</th><th>Provenance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>num_agents</code></td><td>$N$</td><td><code>50</code></td><td>agents</td><td>Standard zebrafish shoal size range (Miller &amp; Gerlai, 2012)</td></tr>
+          <tr><td><code>dt</code> / <code>t_total</code> / <code>t_warmup</code></td><td>$\Delta t, T, t_{\mathrm{on}}$</td><td><code>0.05</code> / <code>90.0</code> / <code>25.0</code></td><td>s</td><td>20 Hz Euler-Maruyama; 25 s equilibration</td></tr>
+          <tr><td><code>r_repulsion_calm</code> / <code>_alarm</code></td><td>$r_{r,S}, r_{r,A}$</td><td><code>1.9</code> / <code>1.15</code></td><td>BL</td><td>Calm NND $\approx 1.8\text{ BL}$ (Miller &amp; Gerlai, 2012); tightening under alarm (Speedie &amp; Gerlai, 2008)</td></tr>
+          <tr><td><code>r_orientation</code> / <code>r_attraction</code></td><td>$r_o, r_a$</td><td><code>5.0</code> / <code>12.0</code></td><td>BL</td><td>Metric interaction zones (Couzin et al., 2002)</td></tr>
+          <tr><td><code>blind_angle</code> / <code>body_width</code></td><td>$\phi_{\mathrm{blind}}, b$</td><td><code>1.047</code> ($60^\circ$) / <code>0.25</code></td><td>rad / BL</td><td>Anterior $300^\circ$ FOV &amp; 2D angular occlusion (Strandburg-Peshkin et al., 2013)</td></tr>
+          <tr><td><code>v_calm</code> / <code>v_dart</code> / <code>v_freeze</code></td><td>$v_0, v_{\mathrm{dart}}, v_{\mathrm{frz}}$</td><td><code>3.0</code> / <code>6.5</code> / <code>0.0</code></td><td>BL/s</td><td>Cruise vs. burst darting vs. freezing (Kalueff et al., 2013)</td></tr>
+          <tr><td><code>noise_sd_calm</code> / <code>_dart</code></td><td>$\sigma_S, \sigma_A$</td><td><code>0.42</code> / <code>1.5</code></td><td>$\text{rad}/\sqrt{\text{s}}$</td><td>Wiener angular diffusion scaled by $\sqrt{\Delta t}$</td></tr>
+          <tr><td><code>omega_max_calm</code> / <code>_dart</code></td><td>$\omega_{\max,S}, \omega_{\max,A}$</td><td><code>5.0</code> / <code>14.0</code></td><td>rad/s</td><td>Turning rate ceiling allowing fast escape maneuvers</td></tr>
+          <tr><td><code>cue_sigma</code> / <code>t_cue_end</code> / <code>tau_cue_decay</code></td><td>$\sigma_{\mathrm{cue}}, t_{\mathrm{off}}, \tau_{\mathrm{cue}}$</td><td><code>2.5</code> / <code>28.0</code> / <code>1.2</code></td><td>BL / s / s</td><td>3 s flank pulse + exponential tail</td></tr>
+          <tr><td><code>r_soc</code> / <code>theta_soc</code> / <code>beta_soc</code></td><td>$r_{\mathrm{soc}}, \Theta_{\mathrm{soc}}, \beta_{\mathrm{soc}}$</td><td><code>5.5</code> / <code>0.22</code> / <code>1.55</code></td><td>BL / – / $\text{s}^{-1}$</td><td>Fractional visual contagion (Rosenthal et al., 2015)</td></tr>
+          <tr><td><code>gamma_decay</code> / <code>gamma_buffer</code></td><td>$\gamma_0, \gamma_{\mathrm{buf}}$</td><td><code>0.22</code> / <code>0.28</code></td><td>$\text{s}^{-1}$</td><td>Intrinsic recovery + calm-neighbour social buffering (Faustino et al., 2017)</td></tr>
+          <tr><td><code>eta_refractory</code> / <code>kappa_refractory</code></td><td>$\eta_{\mathrm{ref}}, \kappa_{\mathrm{ref}}$</td><td><code>0.40</code> / <code>0.05</code></td><td>$\text{s}^{-1}$</td><td>Sensory adaptation preventing perpetual self-excitation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Statistical Inference &amp; Uncertainty Protocol</h2>
+    <p>To eliminate temporal pseudoreplication, all hypothesis tests operate strictly on the $n = 30$ independent replicate summaries using two-sided paired Wilcoxon signed-rank tests (<code>scipy.stats.wilcoxon</code>) paired with Cliff's $\delta$ non-parametric effect sizes. Time-series ribbons report 2,000-resample percentile bootstrap 95% confidence intervals across replicates (<code>bootstrap_ci_matrix</code>).</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FearFlow — Computational Collective Behaviour Research Resource</span>
+      <span>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></span>
+    </div>
+  </footer>
+</body>
+</html>

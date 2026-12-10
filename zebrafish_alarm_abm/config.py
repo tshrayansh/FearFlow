@@ -1,106 +1,139 @@
 """
-Configuration module for the Zebrafish Alarm Contagion Agent-Based Model (ABM).
-Defines all parameters, physical constants, Couzin zones, behavioural states,
-and experimental condition overrides following the scientific plan.
+Configuration module for the FearFlow Zebrafish Alarm Contagion ABM (v2).
+
+Defines discrete motor modes, physical/ethological parameters, Couzin zonal
+interaction settings, visual occlusion geometry, arousal/habituation/buffering
+kinetics, and experimental condition presets.
 """
 
-from dataclasses import dataclass, field
-from typing import Dict, Any
+from dataclasses import dataclass
+from typing import Any
 
 
-# Discrete Behavioural States
-STATE_S = 0        # Susceptible / Baseline
-STATE_A_CHEM = 1   # Alarmed via Direct Chemical Cue
-STATE_A_SOC = 2    # Alarmed via Visual Social Contagion
-STATE_R = 3        # Recovering / Refractory
+# Observable Motor Modes
+MODE_CALM = 0       # Baseline shoaling / cruising
+MODE_DARTING = 1    # Acute erratic high-speed antipredator darting
+MODE_FREEZING = 2   # Defensive immobility / freezing bout
+
+# Primary Onset Origin Tags (mutually exclusive first-trigger accounting)
+ORIGIN_NONE = 0     # Never crossed alarm onset threshold
+ORIGIN_CHEM = 1     # First triggered primarily by direct olfactory cue
+ORIGIN_SOC = 2      # First triggered primarily by visual social contagion
+ORIGIN_SPONT = 3    # First triggered by spontaneous background startle
 
 
 @dataclass
 class SimulationConfig:
     """Complete parameter configuration for the 2D zebrafish alarm ABM."""
 
-    # Arena & Simulation Time
-    num_agents: int = 50                 # Shoal size N
-    arena_size: float = 40.0             # Arena side length L (BL)
-    dt: float = 0.05                     # Time step (seconds, 20 Hz update)
-    t_total: float = 90.0                # Total simulation duration (seconds, 1800 steps)
-    t_warmup: float = 20.0               # Warm-up duration before cue activation (s)
-    t_cue_end: float = 26.0              # Cue deactivation timestamp (s, 6s acute pulse)
+    # Arena & Simulation Timing
+    num_agents: int = 50                  # Shoal size N
+    arena_size: float = 120.0             # Arena side length L (BL, used if boundary_mode="walled")
+    boundary_mode: str = "open"           # "open" (unbounded Couzin space) or "walled"
+    wall_margin: float = 5.0              # Soft wall margin (BL, if boundary_mode="walled")
+    wall_weight: float = 2.5              # Wall repulsion vector weight
+    dt: float = 0.05                      # Integration time step (s, 20 Hz)
+    t_total: float = 90.0                 # Total simulation duration (s)
+    t_warmup: float = 25.0                # Equilibration warmup before cue onset (s)
+    t_cue_end: float = 28.0               # End of active chemical release (s, 3s acute flank pulse)
+    tau_cue_decay: float = 1.2            # Post-pulse chemical plume dissipation time constant (s)
 
-    # Initial Placement
-    init_disk_radius: float = 4.0        # Initial compact shoal disk radius (BL)
-    init_center_x: float = 12.0          # Initial shoal centroid X (BL)
-    init_center_y: float = 20.0          # Initial shoal centroid Y (BL)
-    init_heading_sd: float = 0.2         # Heading noise around eastwards (+x) heading (rad)
+    # Initial Shoal Placement
+    init_disk_radius: float = 6.5         # Initial shoal disk radius (BL)
+    init_center_x: float = 25.0           # Initial centroid X (BL)
+    init_center_y: float = 60.0           # Initial centroid Y (BL)
+    init_heading_sd: float = 0.30         # Initial heading spread around +x (rad)
 
-    # Metric Interaction Zones & Visual FOV (Couzin et al., 2002)
-    r_repulsion: float = 1.0             # Zone of Repulsion r_r (BL, omnidirectional)
-    r_orientation: float = 4.0           # Zone of Orientation r_o (BL, visual FOV)
-    r_attraction: float = 10.0           # Zone of Attraction r_a (BL, visual FOV)
-    blind_angle: float = 1.0471975512    # Rear blind angle phi_blind = 60 deg = pi/3 rad
-    wall_margin: float = 3.0             # Soft wall repulsion margin r_wall (BL)
-    wall_weight: float = 2.0             # Wall repulsion vector weight w_wall
+    # Visual Perception & Occlusion (Strandburg-Peshkin et al., 2013; Couzin et al., 2002)
+    blind_angle: float = 1.0471975512     # Posterior blind cone phi_blind = 60 deg (pi/3 rad)
+    body_width: float = 0.25              # Fish body width for 2D angular occlusion (BL)
+    use_occlusion: bool = True            # Enable 2D line-of-sight angular occlusion
 
-    # Baseline Kinematic Parameters (State S and State R)
-    v_baseline: float = 3.0              # Cruising speed v_S (BL/s)
-    w_orient_baseline: float = 1.0       # Orientation weight w_{o,S}
-    w_attract_baseline: float = 0.35     # Attraction weight w_{a,S} (prevents repulsion floor collapse)
-    noise_sd_baseline: float = 0.08      # Angular noise SD sigma_S (rad per step)
-    omega_max_baseline: float = 4.0      # Max turning rate (rad/s)
+    # Metric Interaction Zones (BL)
+    r_repulsion_calm: float = 1.9         # Calm personal-space zone (yields NND0 ~ 1.6-1.9 BL)
+    r_repulsion_alarm: float = 1.15       # Compressed personal-space zone under alarm (shoal tightening)
+    r_hard_core: float = 0.65             # Hard-core collision avoidance radius (BL)
+    r_orientation: float = 5.0            # Zone of orientation outer radius (BL)
+    r_attraction: float = 12.0            # Zone of attraction outer radius (BL)
+    w_repulsion: float = 4.5              # Smooth repulsion weight inside r_repulsion
 
-    # Alarmed Kinematic Parameters (State A_chem and State A_soc)
-    v_alarm: float = 4.5                 # Darting speed v_A (BL/s, 1.5x baseline)
-    w_orient_alarm: float = 0.25         # Orientation weight w_{o,A} (reduced alignment)
-    w_attract_alarm: float = 2.5         # Attraction weight w_{a,A} (>7x attraction pull, shoal tightening)
-    noise_sd_alarm: float = 0.45         # Angular noise SD sigma_A (rad per step, zig-zag)
-    omega_max_alarm: float = 6.0         # Max turning rate (rad/s)
+    # Calm / Baseline Kinematics (Mode 0)
+    v_calm: float = 3.0                   # Cruising speed (BL/s; Miller & Gerlai, 2012)
+    w_orient_calm: float = 0.9            # Alignment weight (yields natural Phi0 ~ 0.85-0.91)
+    w_attract_calm: float = 0.50          # Cohesion weight
+    noise_sd_calm: float = 0.42           # Angular diffusion scale (rad / sqrt(s))
+    omega_max_calm: float = 5.0           # Max steering turn rate (rad/s)
 
-    # Chemical Cue Subsystem
-    cue_radius: float = 4.0              # Circular cue zone radius R_cue (BL)
-    alpha_chem: float = 2.0              # Direct chemical hazard rate (s^-1)
+    # Darting Kinematics (Mode 1)
+    v_dart: float = 6.5                   # Erratic burst speed (BL/s; ~2.2x cruise)
+    w_orient_dart: float = 0.35           # Reduced directional consensus during erratic darting
+    w_attract_dart: float = 1.6           # Elevated shoal attraction under threat (Speedie & Gerlai, 2008)
+    noise_sd_dart: float = 1.5            # Erratic zig-zag angular diffusion (rad / sqrt(s))
+    omega_max_dart: float = 14.0          # High-agility escape turning rate (rad/s)
 
-    # Social Contagion Subsystem (Rosenthal et al., 2015)
-    r_soc: float = 5.0                   # Local social perception radius (BL)
-    theta_soc: float = 0.15              # Fractional visual alarm threshold Theta_soc
-    beta_soc: float = 1.5                # Social transmission rate (s^-1)
+    # Freezing Kinematics (Mode 2)
+    v_freeze: float = 0.0                 # Immobility during freezing (BL/s; Kalueff et al., 2013)
+    lambda_freeze: float = 0.06           # Transition rate Darting -> Freezing while aroused (s^-1)
+    gamma_unfreeze: float = 0.25          # Transition rate Freezing -> Darting/Calm (s^-1, mean ~4s bout)
 
-    # Behavioural Recovery & Refractory Return (Kermack-McKendrick style)
-    gamma_recovery: float = 0.15         # Alarm recovery rate A -> R (s^-1, mean bout ~6.7s)
-    kappa_refractory: float = 0.04       # Refractory return rate R -> S (s^-1, mean ~25s, prevents loop)
+    # Chemical Plume Subsystem (Mathuru et al., 2012)
+    cue_sigma: float = 2.5                # Spatial Gaussian plume SD (BL)
+    cue_offset_forward: float = 1.5       # Cue anchor offset ahead of shoal centroid at t_warmup (BL)
+    cue_offset_lateral: float = 3.6       # Cue anchor lateral offset for ~22-28% flank hit (BL)
+    cue_min_conc: float = 0.15            # Normalized concentration threshold for olfactory detection
+    alpha_chem: float = 4.0               # Direct olfactory arousal drive rate (s^-1)
 
-    # Kinematic Coupling Toggle (Condition C4 control)
-    frozen_kinematics: bool = False      # If True, alarmed agents keep baseline movement
+    # Observable-Kinematic Visual Contagion, Habituation & Buffering
+    # (Rosenthal et al., 2015; Faustino et al., 2017; Poel et al., 2022; Akinrinade et al., 2023)
+    r_soc: float = 5.5                    # Visual social contagion sensing radius (BL)
+    theta_soc: float = 0.22               # Fractional threshold of visibly distressed neighbours
+    beta_soc: float = 1.55                # Social arousal drive rate (s^-1)
+    v_obs_dart_thresh: float = 4.8        # Observable speed threshold indicating darting (BL/s)
+    omega_obs_dart_thresh: float = 7.5    # Observable turn-rate threshold (> omega_max_calm=5.0)
+    v_obs_freeze_thresh: float = 0.5      # Observable speed threshold indicating freezing (BL/s)
+    lambda_spont: float = 0.0             # Spontaneous background false-startle rate (s^-1)
+
+    # Arousal Thresholds, Habituation & Social Buffering
+    theta_onset: float = 0.40             # Arousal F_i crossing into acute defensive mode
+    theta_calm: float = 0.15              # Lower hysteresis bound returning to MODE_CALM
+    gamma_decay: float = 0.22             # Intrinsic arousal decay rate (s^-1)
+    gamma_buffer: float = 0.28            # Social buffering decay boost from calm neighbours (s^-1)
+    eta_refractory: float = 0.40          # Sensory habituation buildup rate during alarm (s^-1)
+    kappa_refractory: float = 0.05        # Refractory recovery rate while calm (s^-1)
+
+    # Experimental Control Toggles
+    decoupled_kinematics: bool = False    # If True (C4), agents keep calm movement while emitting visual alarm
+    telepathic_mode: bool = False         # Legacy diagnostic flag; kept False so contagion uses observables
 
 
 def get_condition_config(condition_name: str, **overrides: Any) -> SimulationConfig:
     """
-    Factory creating SimulationConfig customized for the standard experimental conditions:
-      C1: Undisturbed Baseline (alpha_chem=0, beta_soc=0)
-      C2: Direct Cue-Only Control (alpha_chem=2.0, beta_soc=0, full kinematics)
-      C3: Full Coupled Contagion (alpha_chem=2.0, beta_soc=1.5, full kinematics)
-      C4: Frozen-Kinematics Control (alpha_chem=2.0, beta_soc=1.5, frozen_kinematics=True)
+    Factory creating SimulationConfig for the four core experimental conditions:
+      C1: Undisturbed Baseline (no chemical cue, no social contagion)
+      C2: Direct Chemical Cue Only (olfactory cue active, beta_soc = 0; oxtr-/- analogue)
+      C3: Full Coupled Contagion (olfactory + observable-kinematic visual contagion + full motion)
+      C4: Movement-Decoupled Control (olfactory + visual signalling active, movement kept calm)
     """
     cfg = SimulationConfig()
 
     if condition_name == "C1":
         cfg.alpha_chem = 0.0
         cfg.beta_soc = 0.0
-        cfg.frozen_kinematics = False
+        cfg.decoupled_kinematics = False
     elif condition_name == "C2":
-        cfg.alpha_chem = 2.0
+        cfg.alpha_chem = 4.0
         cfg.beta_soc = 0.0
-        cfg.frozen_kinematics = False
+        cfg.decoupled_kinematics = False
     elif condition_name == "C3":
-        cfg.alpha_chem = 2.0
-        cfg.beta_soc = 1.5
-        cfg.frozen_kinematics = False
+        cfg.alpha_chem = 4.0
+        cfg.beta_soc = 1.55
+        cfg.decoupled_kinematics = False
     elif condition_name == "C4":
-        cfg.alpha_chem = 2.0
-        cfg.beta_soc = 1.5
-        cfg.frozen_kinematics = True
+        cfg.alpha_chem = 4.0
+        cfg.beta_soc = 1.55
+        cfg.decoupled_kinematics = True
     else:
-        # Default or custom condition
-        pass
+        raise ValueError(f"Unknown condition_name: {condition_name!r}. Expected 'C1', 'C2', 'C3', or 'C4'.")
 
     for key, value in overrides.items():
         if hasattr(cfg, key):
