@@ -60,3 +60,4 @@ htmlcov/
 # Project archive & internal handover memory (non-public plans, drafts, logs)
 archive/
 PROJECT_MEMORY.md
+Design/

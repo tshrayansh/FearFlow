@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Methods &amp; Parameters — FearFlow</title>
   <meta name="description" content="Paired common-random-number experimental design, parameter dictionary matched to config.py, and non-parametric statistical protocol.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/math.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -15,12 +12,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="rj-skip" href="#main">Skip to content</a>
+<a class="ms-skip" href="#main">Skip to content</a>
 
-<nav class="rj-nav" aria-label="Site">
-  <div class="rj-container">
-    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
-    <ul class="rj-nav-links">
+<nav class="ms-nav" aria-label="Site">
+  <div class="ms-container">
+    <a class="ms-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="ms-nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="background.html">Background</a></li>
       <li><a href="model.html">Model</a></li>
@@ -35,33 +32,30 @@
   </div>
 </nav>
 
-<div class="rj-container rj-page has-toc">
-  <aside class="rj-toc-wrap">
-    <nav class="rj-toc" aria-label="On this page">
-      <p class="rj-toc-title">on this page</p>
-      <ol>
-        <li><a href="#conditions">Experimental conditions</a></li>
-        <li><a href="#parameters">Parameter dictionary</a></li>
-        <li><a href="#statistics">Statistical protocol</a></li>
-      </ol>
-    </nav>
-  </aside>
-
-  <main class="rj-main" id="main">
-    <header class="rj-header">
-      <p class="rj-kind">computational methods · simulation protocol</p>
+<div class="ms-container ms-page">
+  <main class="ms-main" id="main">
+    <header class="ms-header">
+      <p class="ms-kind">computational methods · simulation protocol</p>
       <h1>Computational Methods &amp; Simulation Protocol</h1>
-      <p class="rj-lede">Traceable software architecture, paired common-random-number (CRN) experimental design, and complete parameter dictionary.</p>
+      <p class="ms-lede">Traceable software architecture, paired common-random-number (CRN) experimental design, and complete parameter dictionary.</p>
+      <nav class="ms-toc" aria-label="Contents">
+        <p class="ms-toc-title">contents</p>
+        <ol>
+          <li><a href="#conditions">1. Experimental conditions</a></li>
+          <li><a href="#parameters">2. Parameter dictionary</a></li>
+          <li><a href="#statistics">3. Statistical protocol</a></li>
+        </ol>
+      </nav>
     </header>
 
-    <section class="rj-section" id="conditions">
-      <h2>Experimental conditions ($n = 30$ paired CRN replicates)</h2>
+    <section class="ms-section" id="conditions">
+      <h2>1 Experimental conditions</h2>
       <p>Each replicate runs for $90.0\text{ s}$ at $\Delta t = 0.05\text{ s}$ ($1{,}800$ steps) with $N = 50$ agents initialized in a $6.5\text{ BL}$ disk and equilibrated for $25.0\text{ s}$ before cue onset. Using paired seeds ($1001\text{–}1030$), pre-cue trajectories ($t &lt; 25.0\text{ s}$) are bit-for-bit identical across all four conditions:</p>
-      <div class="rj-table-wrap rj-wide">
-        <table class="rj-table">
+      <div class="ms-table-wrap ms-wide">
+        <table class="ms-table">
           <caption>Table 1. Paired common-random-number experimental conditions ($n = 30$ replicates each).</caption>
           <thead>
-            <tr><th>ID</th><th>Condition name</th><th>Olfactory drive ($\alpha_{\mathrm{chem}}$)</th><th>Visual contagion ($\beta_{\mathrm{soc}}$)</th><th>Movement coupling</th><th>Biological interpretation</th></tr>
+            <tr><th>ID</th><th>Condition name</th><th class="num">Olfactory drive ($\alpha_{\mathrm{chem}}$)</th><th class="num">Visual contagion ($\beta_{\mathrm{soc}}$)</th><th>Movement coupling</th><th>Biological interpretation</th></tr>
           </thead>
           <tbody>
             <tr><td><code>C1</code></td><td>Undisturbed baseline</td><td class="num">$0.0\text{ s}^{-1}$</td><td class="num">$0.0\text{ s}^{-1}$</td><td>Calm baseline</td><td>Negative control for baseline spacing &amp; alignment stability.</td></tr>
@@ -73,13 +67,13 @@
       </div>
     </section>
 
-    <section class="rj-section" id="parameters">
-      <h2>Parameter dictionary (matched to <code>config.py</code>)</h2>
-      <div class="rj-table-wrap rj-wide">
-        <table class="rj-table">
-          <caption>Table 2. Complete default parameter specification in body lengths (BL), seconds (s), and radians (rad).</caption>
+    <section class="ms-section" id="parameters">
+      <h2>2 Parameter dictionary</h2>
+      <div class="ms-table-wrap ms-wide">
+        <table class="ms-table">
+          <caption>Table 2. Complete default parameter specification matched to <code>config.py</code> in body lengths (BL), seconds (s), and radians (rad).</caption>
           <thead>
-            <tr><th>Parameter</th><th>Symbol</th><th>Default</th><th>Units</th><th>Provenance</th></tr>
+            <tr><th>Parameter</th><th>Symbol</th><th class="num">Default</th><th>Units</th><th>Provenance</th></tr>
           </thead>
           <tbody>
             <tr><td><code>num_agents</code></td><td>$N$</td><td class="num"><code>50</code></td><td>agents</td><td>Standard zebrafish shoal size range (Miller &amp; Gerlai, 2012)</td></tr>
@@ -99,15 +93,15 @@
       </div>
     </section>
 
-    <section class="rj-section" id="statistics">
-      <h2>Statistical inference &amp; uncertainty protocol</h2>
+    <section class="ms-section" id="statistics">
+      <h2>3 Statistical protocol</h2>
       <p>To eliminate temporal pseudoreplication, all hypothesis tests operate strictly on the $n = 30$ independent replicate summaries using two-sided paired Wilcoxon signed-rank tests (<code>scipy.stats.wilcoxon</code>) paired with Cliff's $\delta$ non-parametric effect sizes. Time-series ribbons report 2,000-resample percentile bootstrap 95% confidence intervals across replicates (<code>bootstrap_ci_matrix</code>).</p>
     </section>
   </main>
 </div>
 
-<footer class="rj-footer">
-  <div class="rj-container">
+<footer class="ms-footer">
+  <div class="ms-container">
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
   </div>

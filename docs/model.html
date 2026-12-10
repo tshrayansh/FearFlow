@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mathematical Model — FearFlow</title>
   <meta name="description" content="Complete mathematical formulation of FearFlow v2: 2D visual occlusion, state-dependent Couzin collective motion, chemical plume, and defensive arousal ODE.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/math.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -15,12 +12,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="rj-skip" href="#main">Skip to content</a>
+<a class="ms-skip" href="#main">Skip to content</a>
 
-<nav class="rj-nav" aria-label="Site">
-  <div class="rj-container">
-    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
-    <ul class="rj-nav-links">
+<nav class="ms-nav" aria-label="Site">
+  <div class="ms-container">
+    <a class="ms-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="ms-nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="background.html">Background</a></li>
       <li><a href="model.html" aria-current="page">Model</a></li>
@@ -35,74 +32,71 @@
   </div>
 </nav>
 
-<div class="rj-container rj-page has-toc">
-  <aside class="rj-toc-wrap">
-    <nav class="rj-toc" aria-label="On this page">
-      <p class="rj-toc-title">on this page</p>
-      <ol>
-        <li><a href="#schematic">Architecture schematic</a></li>
-        <li><a href="#occlusion">Spatial domain &amp; occlusion</a></li>
-        <li><a href="#motion">Collective motion</a></li>
-        <li><a href="#contagion">Plume &amp; fear contagion</a></li>
-        <li><a href="#assumptions">Assumptions &amp; status</a></li>
-      </ol>
-    </nav>
-  </aside>
-
-  <main class="rj-main" id="main">
-    <header class="rj-header">
-      <p class="rj-kind">mathematical formulation · continuous-state abm</p>
+<div class="ms-container ms-page">
+  <main class="ms-main" id="main">
+    <header class="ms-header">
+      <p class="ms-kind">mathematical formulation · continuous-state abm</p>
       <h1>Model Architecture &amp; Mathematical Formulation</h1>
-      <p class="rj-lede">FearFlow v2 couples a continuous individual defensive arousal ODE with hysteretic motor phenotypes, 2D line-of-sight visual occlusion, and state-dependent Couzin shoaling kinematics.</p>
+      <p class="ms-lede">FearFlow v2 couples a continuous individual defensive arousal ODE with hysteretic motor phenotypes, 2D line-of-sight visual occlusion, and state-dependent Couzin shoaling kinematics.</p>
+      <nav class="ms-toc" aria-label="Contents">
+        <p class="ms-toc-title">contents</p>
+        <ol>
+          <li><a href="#schematic">1. Architecture schematic</a></li>
+          <li><a href="#occlusion">2. Spatial domain &amp; occlusion</a></li>
+          <li><a href="#motion">3. Collective motion</a></li>
+          <li><a href="#contagion">4. Plume &amp; fear contagion</a></li>
+          <li><a href="#assumptions">5. Assumptions &amp; status</a></li>
+        </ol>
+      </nav>
     </header>
 
-    <section class="rj-section" id="schematic">
-      <h2>Architecture schematic</h2>
-      <figure class="rj-figure rj-wide">
-        <div class="rj-figure-body">
+    <section class="ms-section" id="schematic">
+      <h2>1 Architecture schematic</h2>
+      <figure class="ms-figure ms-wide">
+        <div class="ms-figure-body">
           <img src="assets/figures/fig1_model_architecture.svg" alt="FearFlow v2 conceptual schematic showing 2D visual occlusion, Gaussian chemical plume, and arousal state transitions">
         </div>
         <figcaption><b>Figure 1.</b> Conceptual schematic of FearFlow v2 spatial perception, chemical exposure, and defensive arousal dynamics (conceptual model specification, non-empirical). (A) Spatial perception geometry in body lengths (BL; $2.0\text{ BL}$ scale bar). A calm focal observer $i$ (blue circle) samples neighbours within its $300^\circ$ anterior field of view (light blue sector, excluding the $60^\circ$ posterior blind cone) and radius $r_{\mathrm{soc}} = 5.5\text{ BL}$ while enforcing personal-space repulsion $r_{\mathrm{rep}}$ (dotted ring). Closer darting neighbour $j$ (red triangle, $v \ge 4.8\text{ BL/s}$) occludes farther neighbour $k$ (grey triangle), while calm neighbour $m$ (teal circle) contributes to social buffering. Amber contours indicate the Gaussian <em>Schreckstoff</em> plume $C(\mathbf{x}, t)$. (B) Continuous defensive arousal $F_i(t) \in [0, 1]$ and sensory fatigue $R_i(t) \in [0, 1]$ governing hysteretic transitions among Calm (Mode 0), Darting (Mode 1), and Freezing (Mode 2).</figcaption>
       </figure>
     </section>
 
-    <section class="rj-section" id="occlusion">
-      <h2>Spatial domain &amp; visual occlusion</h2>
+    <section class="ms-section" id="occlusion">
+      <h2>2 Spatial domain &amp; occlusion</h2>
       <p>Each of $N = 50$ agents occupies continuous 2D open space $\mathbf{x}_i(t) \in \mathbb{R}^2$ (measured in body lengths, BL; optional bounded tank mode available) with heading $\theta_i(t) \in [-\pi, \pi)$ and unit velocity vector $\hat{\mathbf{v}}_i = (\cos\theta_i, \sin\theta_i)$. Neighbour $j \neq i$ lies inside agent $i$'s anterior field of view if $d_{ij} = \|\mathbf{x}_j - \mathbf{x}_i\| \le r_{\max}$ and</p>
-      <div class="rj-eq">
+      <div class="ms-eq">
         $$\hat{\mathbf{v}}_i \cdot \hat{\mathbf{r}}_{ij} \ge \cos\!\left(\pi - \frac{\phi_{\mathrm{blind}}}{2}\right), \qquad \phi_{\mathrm{blind}} = \frac{\pi}{3}\text{ rad } (60^\circ)$$
       </div>
       <p>When 2D occlusion is enabled (Strandburg-Peshkin et al., 2013), neighbour $j$ is occluded if any closer visible agent $k$ ($d_{ik} &lt; d_{ij}$) satisfies $\cos(\psi_{ij} - \psi_{ik}) \ge \cos(\delta_{ik})$, where $\delta_{ik} = \arctan\!\big(\frac{b_{\mathrm{fish}}/2}{\max(d_{ik}, 0.25)}\big)$ and $b_{\mathrm{fish}} = 0.25\text{ BL}$.</p>
     </section>
 
-    <section class="rj-section" id="motion">
-      <h2>State-dependent Couzin collective motion</h2>
+    <section class="ms-section" id="motion">
+      <h2>3 Collective motion</h2>
       <p>Personal-space repulsion radius compresses smoothly with defensive arousal $F_i(t) \in [0, 1]$ from $r_{\mathrm{rep,calm}} = 1.9\text{ BL}$ toward $r_{\mathrm{rep,alarm}} = 1.15\text{ BL}$ (preventing the v1 repulsion-floor lock and reproducing empirical shoal tightening; Speedie &amp; Gerlai, 2008). Repulsion inside $r_{\mathrm{rep},i}$ is smooth inverse-linear with hard-core priority below $r_{\mathrm{hard}} = 0.65\text{ BL}$, while unoccluded neighbours in $(r_{\mathrm{rep},i}, r_o]$ and $(r_{\mathrm{rep},i}, r_a]$ contribute normalized orientation ($\hat{\mathbf{u}}_{o,i}$) and attraction ($\hat{\mathbf{u}}_{a,i}$) vectors.</p>
       <p>Deterministic social steering is clamped by maximum angular speed $\omega_{\max}(M_i)\Delta t$, combined with dimensionally consistent Wiener angular diffusion $\varepsilon_i \sim \mathcal{N}(0, \sigma(M_i)^2 \Delta t)$:</p>
-      <div class="rj-eq">
+      <div class="ms-eq">
         $$\theta_i(t+\Delta t) = \operatorname{wrap}\!\Big(\theta_i(t) + \operatorname{clip}\!\big(\operatorname{clip}(\operatorname{wrap}(\theta_{\mathrm{tgt},i} - \theta_i(t)), \pm\omega_{\max}\Delta t) + \varepsilon_i,\; \pm\omega_{\max}\Delta t\big)\Big)$$
       </div>
       <p>If social vectors cancel identically ($\|\mathbf{d}_{\mathrm{tot},i}\| \le 10^{-9}$), $\theta_{\mathrm{tgt},i}$ preserves $\theta_i(t)$ rather than snapping to $0\text{ rad}$. Agents in <code>MODE_FREEZING</code> remain immobile ($v_i = 0$, $\Delta\theta_i = 0$).</p>
     </section>
 
-    <section class="rj-section" id="contagion">
-      <h2>Chemical plume, observable contagion &amp; social buffering</h2>
+    <section class="ms-section" id="contagion">
+      <h2>4 Plume &amp; fear contagion</h2>
       <p>At $t_{\mathrm{warmup}} = 25.0\text{ s}$, a localized Gaussian cue is anchored ahead and lateral to the shoal centroid ($\mathbf{p}_{\mathrm{cue}} = \bar{\mathbf{x}} + 1.5\,\hat{\mathbf{v}}_{\mathrm{grp}} + 3.6\,\hat{\mathbf{v}}_\perp$) and decays smoothly after $t_{\mathrm{cue,end}} = 28.0\text{ s}$ with $\tau_{\mathrm{cue}} = 1.2\text{ s}$:</p>
-      <div class="rj-eq">
+      <div class="ms-eq">
         $$\lambda_{\mathrm{chem},i}(t) = \alpha_{\mathrm{chem}}\,\frac{\max\big(0,\, C(\mathbf{x}_i, t) - C_{\min}\big)}{1 - C_{\min}}, \qquad C(\mathbf{x}, t) = g(t)\exp\!\left(-\frac{\|\mathbf{x} - \mathbf{p}_{\mathrm{cue}}\|^2}{2\sigma_{\mathrm{cue}}^2}\right)$$
       </div>
       <p>In biological conditions (<code>C3</code>), visual contagion reads <strong>only observable neighbour kinematics</strong> (zero hidden-state telepathy): neighbour $j$ is perceived as distressed if $v_j \ge 4.8\text{ BL/s}$, $|\dot{\theta}_j| \ge 7.5\text{ rad/s}$, or $v_j \le 0.5\text{ BL/s}$ (freezing). Let $f_{\mathrm{dist},i}$ and $f_{\mathrm{calm},i} = 1 - f_{\mathrm{dist},i}$ be the fractions of unoccluded visible neighbours within $r_{\mathrm{soc}} = 5.5\text{ BL}$ that appear distressed versus calm. Individual defensive arousal $F_i(t)$ and sensory habituation $R_i(t)$ evolve via:</p>
-      <div class="rj-eq">
+      <div class="ms-eq">
         $$\frac{dF_i}{dt} = \big[\lambda_{\mathrm{chem},i}(t) + \beta_{\mathrm{soc}}\max(0, f_{\mathrm{dist},i} - \Theta_{\mathrm{soc}})\big]\,(1 - R_i)\,(1 - F_i) - \big(\gamma_{\mathrm{decay}} + \gamma_{\mathrm{buffer}} f_{\mathrm{calm},i}\big)\,F_i$$
         $$\frac{dR_i}{dt} = \begin{cases} \eta_{\mathrm{ref}}(1 - R_i), &amp; M_i \neq \text{Calm} \\ -\kappa_{\mathrm{ref}} R_i, &amp; M_i = \text{Calm} \end{cases}$$
       </div>
       <p>Crossing $F_i \ge \Theta_{\mathrm{onset}} = 0.40$ initiates <code>MODE_DARTING</code> and permanently records the mutually exclusive primary trigger (<code>ORIGIN_CHEM</code>, <code>ORIGIN_SOC</code>, or <code>ORIGIN_SPONT</code>). Aroused agents stochastically enter <code>MODE_FREEZING</code> at rate $\lambda_{\mathrm{freeze}} = 0.06\text{ s}^{-1}$ and unfreeze at $\gamma_{\mathrm{unfreeze}} = 0.25\text{ s}^{-1}$, returning to <code>MODE_CALM</code> once $F_i &lt; \Theta_{\mathrm{calm}} = 0.15$.</p>
     </section>
 
-    <section class="rj-section" id="assumptions">
-      <h2>Explicit assumptions &amp; epistemic status</h2>
-      <div class="rj-table-wrap rj-wide">
-        <table class="rj-table">
+    <section class="ms-section" id="assumptions">
+      <h2>5 Assumptions &amp; status</h2>
+      <div class="ms-table-wrap ms-wide">
+        <table class="ms-table">
           <caption>Table 1. Epistemic classification of FearFlow v2 model components and scope boundaries.</caption>
           <thead>
             <tr>
@@ -112,12 +106,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Olfactory vs. visual sensory pathways</td><td><span class="rj-tag">empirical</span></td><td>Mathuru et al. (2012); Silva et al. (2019); Akinrinade et al. (2023).</td></tr>
-            <tr><td>Alarm-induced erratic darting, freezing &amp; shoal tightening</td><td><span class="rj-tag">empirical</span></td><td>Speedie &amp; Gerlai (2008); Kalueff et al. (2013); Sosna et al. (2019).</td></tr>
-            <tr><td>2D angular visual occlusion &amp; fractional contagion</td><td><span class="rj-tag">empirical</span></td><td>Strandburg-Peshkin et al. (2013); Rosenthal et al. (2015).</td></tr>
-            <tr><td>Social buffering by calm shoalmates</td><td><span class="rj-tag">empirical</span></td><td>Faustino et al. (2017); abstracted as linear decay boost $\gamma_{\mathrm{buffer}} f_{\mathrm{calm}}$.</td></tr>
-            <tr><td>2D open-water projection &amp; continuous cruise speed</td><td><span class="rj-tag">assumption</span></td><td>Omits vertical geotaxis, hydrodynamic wakes, and burst-and-coast gaits (Calovi et al., 2018).</td></tr>
-            <tr><td>Arousal ODE rates ($\beta_{\mathrm{soc}}, \Theta_{\mathrm{soc}}, \eta_{\mathrm{ref}}$)</td><td><span class="rj-tag">calibrated</span></td><td>Tuned to avoid ceiling saturation and maintain subcritical false-alarm damping; swept in Fig. 5.</td></tr>
+            <tr><td>Olfactory vs. visual sensory pathways</td><td><span class="ms-tag">empirical</span></td><td>Mathuru et al. (2012); Silva et al. (2019); Akinrinade et al. (2023).</td></tr>
+            <tr><td>Alarm-induced erratic darting, freezing &amp; shoal tightening</td><td><span class="ms-tag">empirical</span></td><td>Speedie &amp; Gerlai (2008); Kalueff et al. (2013); Sosna et al. (2019).</td></tr>
+            <tr><td>2D angular visual occlusion &amp; fractional contagion</td><td><span class="ms-tag">empirical</span></td><td>Strandburg-Peshkin et al. (2013); Rosenthal et al. (2015).</td></tr>
+            <tr><td>Social buffering by calm shoalmates</td><td><span class="ms-tag">empirical</span></td><td>Faustino et al. (2017); abstracted as linear decay boost $\gamma_{\mathrm{buffer}} f_{\mathrm{calm}}$.</td></tr>
+            <tr><td>2D open-water projection &amp; continuous cruise speed</td><td><span class="ms-tag">assumption</span></td><td>Omits vertical geotaxis, hydrodynamic wakes, and burst-and-coast gaits (Calovi et al., 2018).</td></tr>
+            <tr><td>Arousal ODE rates ($\beta_{\mathrm{soc}}, \Theta_{\mathrm{soc}}, \eta_{\mathrm{ref}}$)</td><td><span class="ms-tag">calibrated</span></td><td>Tuned to avoid ceiling saturation and maintain subcritical false-alarm damping; swept in Fig. 5.</td></tr>
           </tbody>
         </table>
       </div>
@@ -125,8 +119,8 @@
   </main>
 </div>
 
-<footer class="rj-footer">
-  <div class="rj-container">
+<footer class="ms-footer">
+  <div class="ms-container">
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
   </div>

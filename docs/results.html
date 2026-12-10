@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results — FearFlow</title>
   <meta name="description" content="Simulation results across C1–C4 paired CRN replicates, non-parametric hypothesis tests, state-space reorganization, and 2D parameter phase diagram.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/math.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -15,12 +12,12 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="rj-skip" href="#main">Skip to content</a>
+<a class="ms-skip" href="#main">Skip to content</a>
 
-<nav class="rj-nav" aria-label="Site">
-  <div class="rj-container">
-    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
-    <ul class="rj-nav-links">
+<nav class="ms-nav" aria-label="Site">
+  <div class="ms-container">
+    <a class="ms-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="ms-nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="background.html">Background</a></li>
       <li><a href="model.html">Model</a></li>
@@ -35,31 +32,28 @@
   </div>
 </nav>
 
-<div class="rj-container rj-page has-toc">
-  <aside class="rj-toc-wrap">
-    <nav class="rj-toc" aria-label="On this page">
-      <p class="rj-toc-title">on this page</p>
-      <ol>
-        <li><a href="#summary">Condition summary</a></li>
-        <li><a href="#hypothesis-tests">Hypothesis tests</a></li>
-        <li><a href="#dynamics">Dynamics &amp; causality</a></li>
-        <li><a href="#statespace">State-space trajectory</a></li>
-        <li><a href="#phase-diagram">Phase diagram</a></li>
-      </ol>
-    </nav>
-  </aside>
-
-  <main class="rj-main" id="main">
-    <header class="rj-header">
-      <p class="rj-kind">results · reproducible simulation outputs</p>
+<div class="ms-container ms-page">
+  <main class="ms-main" id="main">
+    <header class="ms-header">
+      <p class="ms-kind">results · reproducible simulation outputs</p>
       <h1>Simulation Results &amp; Quantitative Synthesis</h1>
-      <p class="rj-lede">All figures and summary statistics below are generated directly from reproducible simulation outputs in <code>results/</code> (<code>core_experiments_summary.csv</code>, <code>hypothesis_test_results.csv</code>, and <code>sensitivity_sweep_summary.csv</code>).</p>
+      <p class="ms-lede">All figures and summary statistics below are generated directly from reproducible simulation outputs in <code>results/</code> (<code>core_experiments_summary.csv</code>, <code>hypothesis_test_results.csv</code>, and <code>sensitivity_sweep_summary.csv</code>).</p>
+      <nav class="ms-toc" aria-label="Contents">
+        <p class="ms-toc-title">contents</p>
+        <ol>
+          <li><a href="#summary">1. Condition summary</a></li>
+          <li><a href="#hypothesis-tests">2. Hypothesis tests</a></li>
+          <li><a href="#dynamics">3. Dynamics &amp; causality</a></li>
+          <li><a href="#statespace">4. State-space trajectory</a></li>
+          <li><a href="#phase-diagram">5. Phase diagram</a></li>
+        </ol>
+      </nav>
     </header>
 
-    <section class="rj-section" id="summary">
-      <h2>Condition summary ($n = 30$ paired replicates, mean &plusmn; SD)</h2>
-      <div class="rj-table-wrap rj-wide">
-        <table class="rj-table">
+    <section class="ms-section" id="summary">
+      <h2>1 Condition summary</h2>
+      <div class="ms-table-wrap ms-wide">
+        <table class="ms-table">
           <caption>Table 1. Ensemble mean &plusmn; SD across $n = 30$ paired common-random-number replicates ($N = 50$ agents).</caption>
           <thead>
             <tr><th>Condition</th><th class="num">$P_{A,\max}$</th><th class="num">$C_{\mathrm{chem}}$</th><th class="num">$C_{\mathrm{soc}}$</th><th class="num">$\overline{\mathrm{NND}}_{\mathrm{acute}}$ [BL]</th><th class="num">$\overline{\Phi}_{\mathrm{acute}}$</th><th class="num">Peak freezing</th><th class="num">$\overline{\Phi}_{\mathrm{recov}}$</th></tr>
@@ -74,11 +68,11 @@
       </div>
     </section>
 
-    <section class="rj-section" id="hypothesis-tests">
-      <h2>Hypothesis test outcomes (paired Wilcoxon, Holm–Bonferroni)</h2>
+    <section class="ms-section" id="hypothesis-tests">
+      <h2>2 Hypothesis tests</h2>
       <p>Shapiro–Wilk checks on paired differences violated normality in 4 of 7 contrasts ($p &lt; 0.05$), justifying non-parametric paired Wilcoxon signed-rank tests ($n = 30$ independent CRN replicates; agent- and frame-level pseudoreplication strictly avoided), Holm–Bonferroni multiplicity adjustment ($p_{\mathrm{holm}}$), Cliff's $\delta$, and 2,000-resample percentile bootstrap 95% CIs of paired mean differences.</p>
-      <div class="rj-table-wrap rj-wide">
-        <table class="rj-table">
+      <div class="ms-table-wrap ms-wide">
+        <table class="ms-table">
           <caption>Table 2. Paired Wilcoxon signed-rank test results across pre-specified hypotheses ($n = 30$ replicates).</caption>
           <thead>
             <tr><th>Hypothesis</th><th>Contrast</th><th>Metric</th><th>Median (Ref &rarr; Test)</th><th class="num">Mean diff [95% boot CI]</th><th class="num">Wilcoxon $W$</th><th class="num">$p_{\mathrm{holm}}$</th><th class="num">Cliff's $\delta$</th></tr>
@@ -96,30 +90,30 @@
       </div>
     </section>
 
-    <section class="rj-section" id="dynamics">
-      <h2>Collective dynamics &amp; causal decomposition</h2>
-      <figure class="rj-figure rj-wide">
-        <div class="rj-figure-body">
+    <section class="ms-section" id="dynamics">
+      <h2>3 Dynamics &amp; causality</h2>
+      <figure class="ms-figure ms-wide">
+        <div class="ms-figure-body">
           <img src="assets/figures/fig3_dynamics_and_causality.svg" alt="Time-series dynamics ribbons, causal decomposition boxplots, and motor mode repertoire">
         </div>
         <figcaption><b>Figure 3.</b> Collective dynamics and causal pathway decomposition (simulation output, $n = 30$ paired replicates per condition, $N = 50$ agents). (A–C) Mean trajectories (<code>C1</code> solid steel blue, <code>C2</code> solid ochre, <code>C3</code> solid crimson, <code>C4</code> dashed purple so overlapping <code>C1</code> trajectories remain visible) with 2,000-resample 95% percentile bootstrap CIs over $t \in [15, 90]\text{ s}$; amber band marks the 3 s chemical pulse ($25\text{–}28\text{ s}$). (A) Alarm prevalence $P_A(t)$. (B) Mean NND [BL] relative to the $1.80\text{ BL}$ dotted equilibrium line, showing acute tightening in <code>C3</code> followed by post-bout straggler dispersion. (C) Group polarisation $\Phi(t)$ disruption and recovery. (D) Mutually exclusive primary onset fractions ($C_{\mathrm{chem}}$ teal, $C_{\mathrm{soc}}$ cobalt; boxplots + replicate dots; Holm-adjusted paired Wilcoxon *** $p_{\mathrm{holm}} &lt; 0.001$). (E) Biphasic <code>Darting</code> (crimson) and <code>Freezing</code> (slate) repertoire in <code>C3</code>. Qualification: <code>C4</code> emits a movement-decoupled visual flag while movement remains calm.</figcaption>
       </figure>
     </section>
 
-    <section class="rj-section" id="statespace">
-      <h2>State-space trajectory &amp; geometric reorganization</h2>
-      <figure class="rj-figure rj-wide">
-        <div class="rj-figure-body">
+    <section class="ms-section" id="statespace">
+      <h2>4 State-space trajectory</h2>
+      <figure class="ms-figure ms-wide">
+        <div class="ms-figure-body">
           <img src="assets/figures/fig4_statespace_tightening.svg" alt="Collective state-space trajectory and replicate-level tightening vs alignment shifts">
         </div>
         <figcaption><b>Figure 4.</b> State-space trajectory and replicate-level geometric reorganization (simulation output, $n = 30$ paired replicates per condition, $t \ge 15\text{ s}$). (A) Ensemble trajectory in $(\mathrm{NND}, \Phi)$: <code>C1</code> equilibrium (open blue circle), <code>C2</code> excursion (ochre line), and <code>C3</code> path coloured by simulation time $t$ with progression arrows from cue onset ($t = 25\text{ s}$, blue circle) through acute tightening/disruption (red triangle) to recovery ($t = 90\text{ s}$, teal square). (B) Paired shifts $\Delta\mathrm{NND}_{\mathrm{acute}}$ [BL] vs. $\Delta\Phi_{\mathrm{acute}}$ across all 120 runs (<code>C1</code> open blue rings and <code>C4</code> purple diamonds coincide at $(0, 0)$). All 30 <code>C3</code> replicates tighten ($\Delta\mathrm{NND} = -0.324\text{ BL}$, $p_{\mathrm{holm}} = 1.86 \times 10^{-8}, \delta = -0.933$).</figcaption>
       </figure>
     </section>
 
-    <section class="rj-section" id="phase-diagram">
-      <h2>Parameter regime boundary &amp; transition variability</h2>
-      <figure class="rj-figure rj-wide">
-        <div class="rj-figure-body">
+    <section class="ms-section" id="phase-diagram">
+      <h2>5 Phase diagram</h2>
+      <figure class="ms-figure ms-wide">
+        <div class="ms-figure-body">
           <img src="assets/figures/fig5_phase_diagram.svg" alt="2D parameter regime heatmap across beta_soc and theta_soc">
         </div>
         <figcaption><b>Figure 5.</b> Regime boundary and transition variability across visual contagion rate ($\beta_{\mathrm{soc}}$) and fractional threshold ($\Theta_{\mathrm{soc}}$) (simulation sweep, $n = 16$ replicates/cell, 400 runs). (A) Mean primary social incidence $C_{\mathrm{soc}}$. (B) Within-cell replicate $\mathrm{SD}(C_{\mathrm{soc}})$, peaking along the transition ridge. Asterisks and dashed black box mark the calibrated <code>C3</code> setting ($\beta_{\mathrm{soc}} = 1.55\text{ s}^{-1}, \Theta_{\mathrm{soc}} = 0.22$). Global monotonic trends are verified by Spearman correlation ($\beta_{\mathrm{soc}}$: $\rho = +0.734, p = 9.14 \times 10^{-69}$; $\Theta_{\mathrm{soc}}$: $\rho = -0.498, p = 1.82 \times 10^{-26}$); exploratory cell-pair $p$-values are omitted.</figcaption>
@@ -128,8 +122,8 @@
   </main>
 </div>
 
-<footer class="rj-footer">
-  <div class="rj-container">
+<footer class="ms-footer">
+  <div class="ms-container">
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
   </div>

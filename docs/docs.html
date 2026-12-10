@@ -5,18 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Documentation — FearFlow</title>
   <meta name="description" content="Installation, unit testing, full 628-run campaign reproduction, and repository layout for FearFlow v2.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
-<a class="rj-skip" href="#main">Skip to content</a>
+<a class="ms-skip" href="#main">Skip to content</a>
 
-<nav class="rj-nav" aria-label="Site">
-  <div class="rj-container">
-    <a class="rj-nav-id" href="index.html">FearFlow v2.0</a>
-    <ul class="rj-nav-links">
+<nav class="ms-nav" aria-label="Site">
+  <div class="ms-container">
+    <a class="ms-nav-id" href="index.html">FearFlow v2.0</a>
+    <ul class="ms-nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="background.html">Background</a></li>
       <li><a href="model.html">Model</a></li>
@@ -31,48 +28,45 @@
   </div>
 </nav>
 
-<div class="rj-container rj-page has-toc">
-  <aside class="rj-toc-wrap">
-    <nav class="rj-toc" aria-label="On this page">
-      <p class="rj-toc-title">on this page</p>
-      <ol>
-        <li><a href="#install">Installation</a></li>
-        <li><a href="#reproduce">Reproducing tests &amp; campaign</a></li>
-        <li><a href="#layout">Repository layout</a></li>
-      </ol>
-    </nav>
-  </aside>
-
-  <main class="rj-main" id="main">
-    <header class="rj-header">
-      <p class="rj-kind">documentation · installation &amp; reproduction</p>
+<div class="ms-container ms-page">
+  <main class="ms-main" id="main">
+    <header class="ms-header">
+      <p class="ms-kind">documentation · installation &amp; reproduction</p>
       <h1>Documentation &amp; Reproduction Guide</h1>
-      <p class="rj-lede">Step-by-step instructions to install FearFlow v2, run the 9-test verification suite, and regenerate every CSV and publication figure.</p>
+      <p class="ms-lede">Step-by-step instructions to install FearFlow v2, run the 9-test verification suite, and regenerate every CSV and publication figure.</p>
+      <nav class="ms-toc" aria-label="Contents">
+        <p class="ms-toc-title">contents</p>
+        <ol>
+          <li><a href="#install">1. Installation</a></li>
+          <li><a href="#reproduce">2. Reproducing tests &amp; campaign</a></li>
+          <li><a href="#layout">3. Repository layout</a></li>
+        </ol>
+      </nav>
     </header>
 
-    <section class="rj-section" id="install">
-      <h2>Installation</h2>
-      <p class="rj-code-title">shell</p>
-<pre class="rj-code"><code>git clone https://github.com/tshrayansh/FearFlow.git
+    <section class="ms-section" id="install">
+      <h2>1 Installation</h2>
+      <p class="ms-code-title">shell</p>
+<pre class="ms-code"><code>git clone https://github.com/tshrayansh/FearFlow.git
 cd FearFlow
 python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt</code></pre>
     </section>
 
-    <section class="rj-section" id="reproduce">
-      <h2>Running tests &amp; full campaign</h2>
-      <p class="rj-code-title">shell</p>
-<pre class="rj-code"><code># 1. Run 9 automated unit &amp; scientific sanity tests
+    <section class="ms-section" id="reproduce">
+      <h2>2 Running tests &amp; campaign</h2>
+      <p class="ms-code-title">shell</p>
+<pre class="ms-code"><code># 1. Run 9 automated unit &amp; scientific sanity tests
 pytest -v
 
 # 2. Reproduce all 628 simulation runs, CSV summaries, stats, and 5 SVG/PNG figures
 python3 -m zebrafish_alarm_abm.run_experiments</code></pre>
     </section>
 
-    <section class="rj-section" id="layout">
-      <h2>Repository layout</h2>
-      <p class="rj-code-title">directory tree</p>
-<pre class="rj-code"><code>zebrafish_alarm_abm/
+    <section class="ms-section" id="layout">
+      <h2>3 Repository layout</h2>
+      <p class="ms-code-title">directory tree</p>
+<pre class="ms-code"><code>zebrafish_alarm_abm/
   config.py           # SimulationConfig dataclass &amp; empirical constants
   perception.py       # 2D FOV, Strandburg-Peshkin occlusion, Couzin steering
   contagion.py        # Gaussian plume, observable-kinematic contagion, arousal ODE
@@ -89,8 +83,8 @@ docs/                 # Static GitHub Pages site</code></pre>
   </main>
 </div>
 
-<footer class="rj-footer">
-  <div class="rj-container">
+<footer class="ms-footer">
+  <div class="ms-container">
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
   </div>
