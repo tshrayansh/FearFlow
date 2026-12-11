@@ -35,19 +35,19 @@ from zebrafish_alarm_abm.simulator import run_replicate
 from zebrafish_alarm_abm.metrics import bootstrap_ci_matrix
 
 
-# Unified Okabe-Ito-derived Colorblind-Safe Palette
+# Unified Paul Tol Muted Colorblind-Safe Palette (Swiss Scientific)
 PALETTE = {
-    "C1": "#2B5C8F",          # Deep Steel Blue — Undisturbed Baseline
-    "C2": "#D97706",          # Ochre Amber — Direct Chemical Cue Only
-    "C3": "#C81E1E",          # Crimson Red — Full Coupled Contagion
-    "C4": "#7C3AED",          # Royal Purple — Movement-Decoupled Control
-    "chem": "#0D9488",        # Teal Emerald — Direct Olfactory Trigger
-    "chem_dark": "#115E59",
-    "soc": "#2563EB",         # Cobalt Blue — Visual Social Contagion
-    "soc_dark": "#1E40AF",
-    "freeze": "#475569",      # Slate — Freezing Motor Mode
-    "cue_span": "#F59E0B",    # Shaded Chemical Pulse Window
-    "recovered": "#0D9488",
+    "C1": "#555555",          # Neutral Grey (--mute) — Undisturbed Baseline
+    "C2": "#332288",          # Indigo (--s1) — Direct Chemical Cue Only
+    "C3": "#CC6677",          # Rose (--s2) — Full Coupled Contagion
+    "C4": "#AA4499",          # Purple — Movement-Decoupled Control
+    "chem": "#44AA99",        # Teal — Direct Olfactory Trigger
+    "chem_dark": "#117733",   # Forest Green (--s3)
+    "soc": "#332288",         # Indigo (--s1) — Visual Social Contagion
+    "soc_dark": "#332288",
+    "freeze": "#555555",      # Neutral Grey — Freezing Motor Mode
+    "cue_span": "#DDCC77",    # Sand — Shaded Chemical Pulse Window (fill only)
+    "recovered": "#117733",   # Forest Green (--s3)
 }
 
 CONDITION_NAMES = {
@@ -59,10 +59,10 @@ CONDITION_NAMES = {
 
 
 def apply_publication_style() -> None:
-    """Sets uniform typography, despined axes, and export defaults across all figures."""
+    """Sets Swiss Scientific typography, despined axes, and export defaults across all figures."""
     mpl.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
+        "font.sans-serif": ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
         "mathtext.fontset": "dejavusans",
         "figure.titlesize": 13,
         "figure.titleweight": "bold",
@@ -70,6 +70,10 @@ def apply_publication_style() -> None:
         "axes.titleweight": "bold",
         "axes.labelsize": 10.5,
         "axes.labelweight": "bold",
+        "axes.edgecolor": "#000000",
+        "axes.labelcolor": "#000000",
+        "xtick.color": "#555555",
+        "ytick.color": "#555555",
         "xtick.labelsize": 9.5,
         "ytick.labelsize": 9.5,
         "legend.fontsize": 8.8,
@@ -78,13 +82,14 @@ def apply_publication_style() -> None:
         "axes.spines.right": False,
         "axes.linewidth": 1.0,
         "axes.grid": True,
-        "grid.linestyle": "--",
-        "grid.alpha": 0.28,
-        "grid.color": "#94a3b8",
+        "axes.grid.axis": "y",
+        "grid.linestyle": "-",
+        "grid.alpha": 0.85,
+        "grid.color": "#CFCFCF",
         "legend.frameon": True,
         "legend.framealpha": 0.95,
         "legend.facecolor": "#ffffff",
-        "legend.edgecolor": "#cbd5e1",
+        "legend.edgecolor": "#CFCFCF",
         "figure.dpi": 150,
         "savefig.dpi": 300,
         "savefig.bbox": "tight",
