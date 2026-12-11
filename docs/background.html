@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,65 +12,51 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="ms-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="ms-nav" aria-label="Site">
-  <div class="ms-container">
-    <a class="ms-nav-id" href="index.html">FearFlow</a>
-    <ul class="ms-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="background.html" aria-current="page">Background</a></li>
-      <li><a href="model.html">Model</a></li>
-      <li><a href="methods.html">Methods</a></li>
-      <li><a href="results.html">Results</a></li>
-      <li><a href="validation.html">Validation</a></li>
-      <li><a href="literature.html">Literature</a></li>
-      <li><a href="docs.html">Docs</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
-    </ul>
-  </div>
-</nav>
+<div class="page">
+  <nav class="nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="background.html" aria-current="page">Background</a>
+    <a href="model.html">Model</a>
+    <a href="methods.html">Methods</a>
+    <a href="results.html">Results</a>
+    <a href="validation.html">Validation</a>
+    <a href="literature.html">Literature</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/tshrayansh/FearFlow">Repository</a>
+  </nav>
 
-<div class="ms-container ms-page">
-  <main class="ms-main" id="main">
-    <header class="ms-header">
-      <p class="ms-kind">scientific background · zebrafish neuroethology</p>
+  <main id="main">
+    <header class="head">
+      <p class="kind">Scientific background · zebrafish neuroethology</p>
       <h1>Scientific Background &amp; Motivation</h1>
-      <p class="ms-lede">Why decoupling direct chemosensory alarm reception from visual social transmission and collective spatial reorganization requires a mechanistic agent-based framework.</p>
-      <nav class="ms-toc" aria-label="Contents">
-        <p class="ms-toc-title">contents</p>
-        <ol>
-          <li><a href="#chemical-alarm">1. Chemical alarm signalling</a></li>
-          <li><a href="#contagion-buffering">2. Visual contagion &amp; buffering</a></li>
-          <li><a href="#sensory-networks">3. Sensory networks</a></li>
-          <li><a href="#research-gap">4. Empirical confound &amp; gap</a></li>
-        </ol>
-      </nav>
+      <p class="lede">Why decoupling direct chemosensory alarm reception from visual social transmission and collective spatial reorganization requires a mechanistic agent-based framework.</p>
     </header>
 
-    <section class="ms-section" id="chemical-alarm">
-      <h2>1 Chemical alarm signalling</h2>
+    <section id="chemical-alarm">
+      <h2><span class="n">1</span>Chemical alarm signalling</h2>
       <p>In ostariophysan fishes, mechanical damage to epidermal club cells releases a waterborne alarm cue known historically as <em>Schreckstoff</em> (von Frisch, 1938, 1941). In zebrafish (<em>Danio rerio</em>), glycosaminoglycan chondroitin fragments activate specialized olfactory crypt neurons and mediodorsal olfactory bulb circuitry, evoking rapid erratic zig-zag darting, slow swimming or freezing, bottom-dwelling (geotaxis), and increased shoal cohesion (Speedie &amp; Gerlai, 2008; Mathuru et al., 2012; Kalueff et al., 2013).</p>
     </section>
 
-    <section class="ms-section" id="contagion-buffering">
-      <h2>2 Visual contagion &amp; buffering</h2>
+    <section id="contagion-buffering">
+      <h2><span class="n">2</span>Visual contagion &amp; buffering</h2>
       <p>Antipredator states are not triggered solely by direct olfactory contact. Naive observer zebrafish separated from distressed demonstrators by a transparent barrier acquire fear-related phenotypes—principally freezing and erratic bursts—purely via visual cues (Suboski et al., 1990; Hall &amp; Suboski, 1995; Silva et al., 2019). Recent neurogenetic work demonstrates that visual fear contagion requires an evolutionarily conserved oxytocinergic pathway (<code>oxt</code> / <code>oxtr</code>) mediating recognition of conspecific distress rather than blind motor mimicry (Akinrinade et al., 2023).</p>
       <p>Critically, social interactions are bidirectional. Faustino et al. (2017) demonstrated that visual and olfactory cues from calm conspecifics significantly attenuate threat-induced freezing in zebrafish (<em>social buffering</em>), with visual contact playing the dominant role. A biologically coherent model of group fear dynamics must therefore balance contagious excitation against social buffering and habituation.</p>
     </section>
 
-    <section class="ms-section" id="sensory-networks">
-      <h2>3 Sensory networks</h2>
+    <section id="sensory-networks">
+      <h2><span class="n">3</span>Sensory networks</h2>
       <p>In mobile fish groups, information flows across directed, time-varying visual sensory networks shaped by angular field of view and line-of-sight occlusion by nearer neighbours (Strandburg-Peshkin et al., 2013). Empirical tracking of golden shiners (<em>Notemigonus crysoleucas</em>) shows that behavioural cascades spread via <em>fractional contagion</em> triggered by observable fast-start kinematics (Rosenthal et al., 2015; Herbert-Read et al., 2015).</p>
       <p>Furthermore, Sosna et al. (2019) showed that groups exposed to alarm cues encode risk structurally by packing more densely, enhancing cascade propagation without requiring heightened individual reactivity. At the same time, Poel et al. (2022) proved that natural schooling fish operate in a <em>subcritical</em> regime that dampens sporadic false alarms unless perceived environmental risk rises.</p>
     </section>
 
-    <section class="ms-section" id="research-gap">
-      <h2>4 Empirical confound &amp; gap</h2>
-      <div class="ms-table-wrap ms-wide">
-        <table class="ms-table">
-          <caption>Table 1. Comparison of experimental paradigms and how FearFlow v2 bridges their methodological trade-offs.</caption>
+    <section id="research-gap">
+      <h2><span class="n">4</span>Empirical confound &amp; gap</h2>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 1.</b> Comparison of experimental paradigms and how FearFlow bridges their methodological trade-offs.</caption>
           <thead>
             <tr>
               <th>Paradigm</th>
@@ -90,7 +76,7 @@
               <td>Rigid partitions prevent shoal tightening, 2D visual occlusion, and dynamic neighbour rearrangement.</td>
             </tr>
             <tr>
-              <td><strong>FearFlow v2 (<em>in silico</em>)</strong></td>
+              <td><strong>FearFlow (<em>in silico</em>)</strong></td>
               <td>Free-swimming 2D shoal with observable-kinematic visual contagion, 2D angular occlusion, social buffering, and localized chemical pulse.</td>
               <td>Abstracted 2D kinematics and calibrated arousal rates require trajectory-level empirical fitting for point predictions.</td>
             </tr>
@@ -99,13 +85,11 @@
       </div>
     </section>
   </main>
-</div>
 
-<footer class="ms-footer">
-  <div class="ms-container">
+  <footer>
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
-  </div>
-</footer>
+  </footer>
+</div>
 </body>
 </html>

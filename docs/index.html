@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,76 +12,51 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="ms-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="ms-nav" aria-label="Site">
-  <div class="ms-container">
-    <a class="ms-nav-id" href="index.html">FearFlow</a>
-    <ul class="ms-nav-links">
-      <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="background.html">Background</a></li>
-      <li><a href="model.html">Model</a></li>
-      <li><a href="methods.html">Methods</a></li>
-      <li><a href="results.html">Results</a></li>
-      <li><a href="validation.html">Validation</a></li>
-      <li><a href="literature.html">Literature</a></li>
-      <li><a href="docs.html">Docs</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
-    </ul>
-  </div>
-</nav>
+<div class="page">
+  <nav class="nav" aria-label="Site">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="background.html">Background</a>
+    <a href="model.html">Model</a>
+    <a href="methods.html">Methods</a>
+    <a href="results.html">Results</a>
+    <a href="validation.html">Validation</a>
+    <a href="literature.html">Literature</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/tshrayansh/FearFlow">Repository</a>
+  </nav>
 
-<div class="ms-container ms-page">
-  <main class="ms-main" id="main">
-    <header class="ms-header">
-      <p class="ms-kind">computational model · agent-based simulation</p>
+  <main id="main">
+    <header class="head">
+      <p class="kind">Computational model · agent-based simulation</p>
       <h1>FearFlow: Collective Alarm Propagation &amp; Social Buffering in Zebrafish</h1>
-      <p class="ms-lede">A mechanistic, open-source agent-based model disambiguating direct olfactory alarm sensing, observable-kinematic visual fear contagion, 2D sensory occlusion, and collective spatial reorganization in <em>Danio rerio</em>.</p>
-      <dl class="ms-meta">
-        <div><dt>author</dt><dd>Shrayansh Tiwari</dd></div>
-        <div><dt>species</dt><dd><em>Danio rerio</em> (zebrafish)</dd></div>
-        <div><dt>campaign</dt><dd class="ms-num">628 stochastic runs</dd></div>
-        <div><dt>language</dt><dd>Python (NumPy / SciPy)</dd></div>
-        <div><dt>license</dt><dd>MIT</dd></div>
+      <p class="lede">A mechanistic, open-source agent-based model disambiguating direct olfactory alarm sensing, observable-kinematic visual fear contagion, 2D sensory occlusion, and collective spatial reorganization in <em>Danio rerio</em>.</p>
+      <dl class="meta">
+        <div><dt>Author</dt><dd>Shrayansh Tiwari</dd></div>
+        <div><dt>Species</dt><dd><em>Danio rerio</em> (zebrafish)</dd></div>
+        <div><dt>Campaign</dt><dd class="num">628 stochastic runs</dd></div>
+        <div><dt>Language</dt><dd>Python (NumPy / SciPy)</dd></div>
+        <div><dt>Licence</dt><dd>MIT</dd></div>
+        <div><dt>Repository</dt><dd><a href="https://github.com/tshrayansh/FearFlow">github.com/tshrayansh/FearFlow</a></dd></div>
       </dl>
-      <ul class="ms-tags" aria-label="Topics">
-        <li class="ms-tag">python</li>
-        <li class="ms-tag">agent-based modelling</li>
-        <li class="ms-tag">collective behaviour</li>
-        <li class="ms-tag">zebrafish</li>
-        <li class="ms-tag">fear contagion</li>
-      </ul>
-      <ul class="ms-links">
-        <li><a href="https://github.com/tshrayansh/FearFlow">GitHub repository</a></li>
-        <li><a href="model.html">Model equations</a></li>
-        <li><a href="results.html">Simulation results</a></li>
-      </ul>
-      <nav class="ms-toc" aria-label="Contents">
-        <p class="ms-toc-title">contents</p>
-        <ol>
-          <li><a href="#question">1. Research question</a></li>
-          <li><a href="#findings">2. Key findings</a></li>
-          <li><a href="#overview">3. Architecture</a></li>
-          <li><a href="#objectives">4. Objectives &amp; guide</a></li>
-        </ol>
-      </nav>
     </header>
 
-    <section class="ms-section" id="question">
-      <h2>1 Research question</h2>
-      <div class="ms-callout">
-        <p class="ms-callout-title">Central question</p>
+    <section id="question">
+      <h2><span class="n">1</span>Research question</h2>
+      <div class="callout">
+        <p class="callout-title">Central question</p>
         <p>In a freely shoaling zebrafish group exposed to a localized chemical alarm pulse (<em>Schreckstoff</em>), how do observable antipredator kinematics (darting and freezing), 2D visual occlusion, and calm-neighbour social buffering interact to govern whether alarm propagates as a damped wave or a shoal-wide cascade—and how does alarm-induced shoal tightening feed back onto transmission?</p>
       </div>
     </section>
 
-    <section class="ms-section" id="findings">
-      <h2>2 Key findings</h2>
+    <section id="findings">
+      <h2><span class="n">2</span>Key findings</h2>
       <p>Summary across the paired common-random-number (CRN) core campaign ($n = 30$ independent replicates per condition, $N = 50$ agents) and false-alarm validation ($n = 12$):</p>
-      <div class="ms-table-wrap ms-wide">
-        <table class="ms-table">
-          <caption>Table 1. Primary quantitative contrasts across FearFlow v2 conditions. All inferential tests are two-sided paired Wilcoxon signed-rank tests with Holm–Bonferroni correction across independent replicate summaries.</caption>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 1.</b> Primary quantitative contrasts across FearFlow conditions. All inferential tests are two-sided paired Wilcoxon signed-rank tests with Holm–Bonferroni correction across independent replicate summaries.</caption>
           <thead>
             <tr>
               <th>Phenomenon</th>
@@ -120,18 +95,16 @@
       </div>
     </section>
 
-    <section class="ms-section" id="overview">
-      <h2>3 Architecture</h2>
-      <figure class="ms-figure ms-wide">
-        <div class="ms-figure-body">
-          <img src="assets/figures/fig1_model_architecture.svg" alt="FearFlow v2 architecture overview showing 2D visual occlusion, Gaussian chemical plume, and arousal state transitions">
-        </div>
-        <figcaption><b>Figure 1.</b> Conceptual schematic of the FearFlow v2 framework (non-empirical model specification). (A) 2D occlusion-aware visual perception network and Gaussian chemical cue field. (B) Continuous defensive arousal $F_i(t)$, sensory adaptation $R_i(t)$, and motor modes (Calm, Darting, Freezing). See <a href="model.html">Model</a> for complete equations.</figcaption>
+    <section id="overview">
+      <h2><span class="n">3</span>Architecture</h2>
+      <figure class="fig">
+        <img src="assets/figures/fig1_model_architecture.svg" alt="FearFlow architecture overview showing 2D visual occlusion, Gaussian chemical plume, and arousal state transitions">
+        <figcaption><b>Figure 1.</b> Conceptual schematic of the FearFlow framework (non-empirical model specification). (A) 2D occlusion-aware visual perception network and Gaussian chemical cue field. (B) Continuous defensive arousal $F_i(t)$, sensory adaptation $R_i(t)$, and motor modes (Calm, Darting, Freezing). See <a href="model.html">Model</a> for complete equations.</figcaption>
       </figure>
     </section>
 
-    <section class="ms-section" id="objectives">
-      <h2>4 Objectives &amp; guide</h2>
+    <section id="objectives">
+      <h2><span class="n">4</span>Objectives &amp; guide</h2>
       <ul>
         <li><strong>Mechanistic validity (<a href="model.html">Model</a>):</strong> Replaces telepathic label-passing with observable-kinematic visual detection, 2D angular occlusion, social buffering, and freezing/darting motor phenotypes.</li>
         <li><strong>Controlled disambiguation (<a href="methods.html">Methods</a> &amp; <a href="results.html">Results</a>):</strong> Paired common-random-number comparisons across <code>C1–C4</code> ($n = 30$) plus a $5 \times 5$ phase diagram ($n = 16$/cell).</li>
@@ -140,13 +113,11 @@
       </ul>
     </section>
   </main>
-</div>
 
-<footer class="ms-footer">
-  <div class="ms-container">
+  <footer>
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
-  </div>
-</footer>
+  </footer>
+</div>
 </body>
 </html>

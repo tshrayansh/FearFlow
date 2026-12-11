@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,48 +12,35 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="ms-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="ms-nav" aria-label="Site">
-  <div class="ms-container">
-    <a class="ms-nav-id" href="index.html">FearFlow</a>
-    <ul class="ms-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="background.html">Background</a></li>
-      <li><a href="model.html">Model</a></li>
-      <li><a href="methods.html" aria-current="page">Methods</a></li>
-      <li><a href="results.html">Results</a></li>
-      <li><a href="validation.html">Validation</a></li>
-      <li><a href="literature.html">Literature</a></li>
-      <li><a href="docs.html">Docs</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
-    </ul>
-  </div>
-</nav>
+<div class="page">
+  <nav class="nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="background.html">Background</a>
+    <a href="model.html">Model</a>
+    <a href="methods.html" aria-current="page">Methods</a>
+    <a href="results.html">Results</a>
+    <a href="validation.html">Validation</a>
+    <a href="literature.html">Literature</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/tshrayansh/FearFlow">Repository</a>
+  </nav>
 
-<div class="ms-container ms-page">
-  <main class="ms-main" id="main">
-    <header class="ms-header">
-      <p class="ms-kind">computational methods · simulation protocol</p>
+  <main id="main">
+    <header class="head">
+      <p class="kind">Computational methods · simulation protocol</p>
       <h1>Computational Methods &amp; Simulation Protocol</h1>
-      <p class="ms-lede">Traceable software architecture, paired common-random-number (CRN) experimental design, and complete parameter dictionary.</p>
-      <nav class="ms-toc" aria-label="Contents">
-        <p class="ms-toc-title">contents</p>
-        <ol>
-          <li><a href="#conditions">1. Experimental conditions</a></li>
-          <li><a href="#parameters">2. Parameter dictionary</a></li>
-          <li><a href="#statistics">3. Statistical protocol</a></li>
-        </ol>
-      </nav>
+      <p class="lede">Traceable software architecture, paired common-random-number (CRN) experimental design, and complete parameter dictionary.</p>
     </header>
 
-    <section class="ms-section" id="conditions">
-      <h2>1 Experimental conditions</h2>
+    <section id="conditions">
+      <h2><span class="n">1</span>Experimental conditions</h2>
       <p>Each replicate runs for $90.0\text{ s}$ at $\Delta t = 0.05\text{ s}$ ($1{,}800$ steps) with $N = 50$ agents initialized in a $6.5\text{ BL}$ disk and equilibrated for $25.0\text{ s}$ before cue onset. Using paired seeds ($1001\text{–}1030$), pre-cue trajectories ($t &lt; 25.0\text{ s}$) are bit-for-bit identical across all four conditions:</p>
-      <div class="ms-table-wrap ms-wide">
-        <table class="ms-table">
-          <caption>Table 1. Paired common-random-number experimental conditions ($n = 30$ replicates each).</caption>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 1.</b> Paired common-random-number experimental conditions ($n = 30$ replicates each).</caption>
           <thead>
             <tr><th>ID</th><th>Condition name</th><th class="num">Olfactory drive ($\alpha_{\mathrm{chem}}$)</th><th class="num">Visual contagion ($\beta_{\mathrm{soc}}$)</th><th>Movement coupling</th><th>Biological interpretation</th></tr>
           </thead>
@@ -67,11 +54,11 @@
       </div>
     </section>
 
-    <section class="ms-section" id="parameters">
-      <h2>2 Parameter dictionary</h2>
-      <div class="ms-table-wrap ms-wide">
-        <table class="ms-table">
-          <caption>Table 2. Complete default parameter specification matched to <code>config.py</code> in body lengths (BL), seconds (s), and radians (rad).</caption>
+    <section id="parameters">
+      <h2><span class="n">2</span>Parameter dictionary</h2>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 2.</b> Complete default parameter specification matched to <code>config.py</code> in body lengths (BL), seconds (s), and radians (rad).</caption>
           <thead>
             <tr><th>Parameter</th><th>Symbol</th><th class="num">Default</th><th>Units</th><th>Provenance</th></tr>
           </thead>
@@ -93,18 +80,16 @@
       </div>
     </section>
 
-    <section class="ms-section" id="statistics">
-      <h2>3 Statistical protocol</h2>
+    <section id="statistics">
+      <h2><span class="n">3</span>Statistical protocol</h2>
       <p>To eliminate temporal pseudoreplication, all hypothesis tests operate strictly on the $n = 30$ independent replicate summaries using two-sided paired Wilcoxon signed-rank tests (<code>scipy.stats.wilcoxon</code>) paired with Cliff's $\delta$ non-parametric effect sizes. Time-series ribbons report 2,000-resample percentile bootstrap 95% confidence intervals across replicates (<code>bootstrap_ci_matrix</code>).</p>
     </section>
   </main>
-</div>
 
-<footer class="ms-footer">
-  <div class="ms-container">
+  <footer>
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
-  </div>
-</footer>
+  </footer>
+</div>
 </body>
 </html>

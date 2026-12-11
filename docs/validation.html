@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,58 +12,42 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 </head>
 <body>
-<a class="ms-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav class="ms-nav" aria-label="Site">
-  <div class="ms-container">
-    <a class="ms-nav-id" href="index.html">FearFlow</a>
-    <ul class="ms-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="background.html">Background</a></li>
-      <li><a href="model.html">Model</a></li>
-      <li><a href="methods.html">Methods</a></li>
-      <li><a href="results.html">Results</a></li>
-      <li><a href="validation.html" aria-current="page">Validation</a></li>
-      <li><a href="literature.html">Literature</a></li>
-      <li><a href="docs.html">Docs</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
-    </ul>
-  </div>
-</nav>
+<div class="page">
+  <nav class="nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="background.html">Background</a>
+    <a href="model.html">Model</a>
+    <a href="methods.html">Methods</a>
+    <a href="results.html">Results</a>
+    <a href="validation.html" aria-current="page">Validation</a>
+    <a href="literature.html">Literature</a>
+    <a href="docs.html">Docs</a>
+    <a href="about.html">About</a>
+    <a href="https://github.com/tshrayansh/FearFlow">Repository</a>
+  </nav>
 
-<div class="ms-container ms-page">
-  <main class="ms-main" id="main">
-    <header class="ms-header">
-      <p class="ms-kind">validation &amp; scope · numerical and biological checks</p>
+  <main id="main">
+    <header class="head">
+      <p class="kind">Validation &amp; scope · numerical and biological checks</p>
       <h1>Validation, Controls &amp; Scientific Limitations</h1>
-      <p class="ms-lede">Quantitative verification of numerical convergence, sensory network ablations, false-alarm damping, and explicit model boundaries.</p>
-      <nav class="ms-toc" aria-label="Contents">
-        <p class="ms-toc-title">contents</p>
-        <ol>
-          <li><a href="#controls">1. Validation figure</a></li>
-          <li><a href="#suite">2. Validation suite summary</a></li>
-          <li><a href="#propagation">3. Spatio-temporal propagation</a></li>
-          <li><a href="#limitations">4. Limitations &amp; predictions</a></li>
-        </ol>
-      </nav>
+      <p class="lede">Quantitative verification of numerical convergence, sensory network ablations, false-alarm damping, and explicit model boundaries.</p>
     </header>
 
-    <section class="ms-section" id="controls">
-      <h2>1 Validation figure</h2>
-      <figure class="ms-figure ms-wide">
-        <div class="ms-figure-body">
-          <img src="assets/figures/fig2_validation_controls.svg" alt="Baseline stability, time-step convergence, false-alarm damping, and occlusion ablation">
-        </div>
+    <section id="controls">
+      <h2><span class="n">1</span>Validation figure</h2>
+      <figure class="fig">
+        <img src="assets/figures/fig2_validation_controls.svg" alt="Baseline stability, time-step convergence, false-alarm damping, and occlusion ablation">
         <figcaption><b>Figure 2.</b> Numerical convergence, baseline stationarity, false-alarm damping, and 2D occlusion ablation (simulation output, $n = 12$ paired seeds per validation group; $n = 30$ in Panel A). (A) Undisturbed baseline (<code>C1</code>, $t \in [15, 90]\text{ s}$) ensemble mean and 95% bootstrap CIs for Mean NND [BL] (solid blue, left axis) and Group Polarisation $\Phi$ (dashed teal, right axis), identified in the inset legend; both remain stationary without wall collisions. (B) Time-step convergence across $\Delta t \in \{0.10, 0.05, 0.025\}\text{ s}$ (Friedman $\chi^2_F(2) = 8.52, p = 0.0141$): $\Delta t = 0.10\text{ s}$ differs from $0.05\text{ s}$ (paired Wilcoxon $W = 10.5, p = 0.0215$), whereas $0.05\text{ s}$ vs. $0.025\text{ s}$ is converged ($W = 26.5, p = 0.949$). (C) False-alarm damping ($\lambda_{\mathrm{spont}} = 0.002\text{ s}^{-1}$, zero variance $C_{\mathrm{soc}} = 0.000$ across all 12 seeds, descriptive only) and 2D occlusion ablation (<code>Occlusion ON</code> $0.473 \pm 0.185$ vs. <code>OFF</code> $0.610 \pm 0.132$; paired Wilcoxon $W = 7.5, p = 0.0098$, $\delta = +0.55$).</figcaption>
       </figure>
     </section>
 
-    <section class="ms-section" id="suite">
-      <h2>2 Validation suite summary</h2>
-      <div class="ms-table-wrap ms-wide">
-        <table class="ms-table">
-          <caption>Table 1. Summary of numerical convergence, sensory ablation, spontaneous startle, and group-size scaling runs ($n = 12$ per group).</caption>
+    <section id="suite">
+      <h2><span class="n">2</span>Validation suite summary</h2>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 1.</b> Summary of numerical convergence, sensory ablation, spontaneous startle, and group-size scaling runs ($n = 12$ per group).</caption>
           <thead>
             <tr><th>Validation check</th><th class="num">Peak alarm ($P_{A,\max}$)</th><th class="num">Direct chem ($C_{\mathrm{chem}}$)</th><th class="num">Social ($C_{\mathrm{soc}}$)</th><th class="num">Acute NND [BL]</th><th>Interpretation</th></tr>
           </thead>
@@ -80,16 +64,16 @@
       </div>
     </section>
 
-    <section class="ms-section" id="propagation">
-      <h2>3 Spatio-temporal propagation</h2>
+    <section id="propagation">
+      <h2><span class="n">3</span>Spatio-temporal propagation</h2>
       <p>In <code>C3</code>, socially acquired alarm transitions lag direct olfactory transitions by $5.56 \pm 0.93\text{ s}$ and exhibit positive Pearson correlation ($r = 0.47 \pm 0.26$) between onset time and distance from the chemical seed centroid at $t_{\mathrm{warmup}}$, confirming outward sequential wave propagation rather than simultaneous common-stimulus response.</p>
     </section>
 
-    <section class="ms-section" id="limitations">
-      <h2>4 Limitations &amp; predictions</h2>
-      <div class="ms-callout is-caution">
-        <p class="ms-callout-title">Empirical validation boundary</p>
-        <p>FearFlow v2 is not calibrated to tracked experimental zebrafish trajectories. Exact empirical parameter values require fitting to multi-fish tracking data; current outputs establish qualitative mechanisms and comparative regime predictions rather than empirical point estimates.</p>
+    <section id="limitations">
+      <h2><span class="n">4</span>Limitations &amp; predictions</h2>
+      <div class="callout is-caution">
+        <p class="callout-title">Empirical validation boundary</p>
+        <p>FearFlow is not calibrated to tracked experimental zebrafish trajectories. Exact empirical parameter values require fitting to multi-fish tracking data; current outputs establish qualitative mechanisms and comparative regime predictions rather than empirical point estimates.</p>
       </div>
       <ul>
         <li><strong>Dimensional &amp; gait idealization:</strong> Uses 2D open space and continuous speed rather than 3D vertical geotaxis and burst-and-coast bouts (Calovi et al., 2018).</li>
@@ -98,13 +82,11 @@
       </ul>
     </section>
   </main>
-</div>
 
-<footer class="ms-footer">
-  <div class="ms-container">
+  <footer>
     <p>Copyright &copy; 2026 Shrayansh Tiwari · Independent Research Project</p>
     <p>MIT License · <a href="https://github.com/tshrayansh/FearFlow">GitHub Repository</a></p>
-  </div>
-</footer>
+  </footer>
+</div>
 </body>
 </html>
